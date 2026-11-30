@@ -17,11 +17,15 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 import time
-from dataclasses import asdict
 from pathlib import Path
 
 EVAL_DIR = Path(__file__).parent
+PROJECT_ROOT = EVAL_DIR.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 RESULTS_DIR = EVAL_DIR / "results"
 QUESTIONS = json.loads((EVAL_DIR / "questions.json").read_text(encoding="utf-8"))
 
@@ -92,26 +96,31 @@ def retrieval_metrics(ranked_pages: list[int], expected: list[int], k: int) -> t
 def phase_retrieval() -> None:
     from retriever import search
 
-    model, dim = "BAAI/bge-m3", 1024
+    models = [
+        ("BAAI/bge-m3", 1024),
+        ("paraphrase-multilingual-MiniLM-L12-v2", 384),
+    ]
     rows = []
-    for chunk_size in CHUNK_SIZES:
-        s = eval_settings(model, dim, chunk_size, schema_name(model, chunk_size))
-        for top_k in TOP_KS:
-            hit_sum, rr_sum, n = 0.0, 0.0, 0
-            for q in QUESTIONS:
-                if q["type"] == "absent" or not q["expected_pages"]:
-                    continue
-                hits = search(q["question"], top_k=top_k, settings=s)
-                pages = [h.page_number for h in hits]
-                hit, rr = retrieval_metrics(pages, q["expected_pages"], top_k)
-                hit_sum += hit
-                rr_sum += rr
-                n += 1
-            rows.append({
-                "chunk_size": chunk_size, "top_k": top_k,
-                "hit_at_k": hit_sum / n, "mrr": rr_sum / n, "n_questions": n,
-            })
-            print(f"[retrieval] c{chunk_size} k{top_k}: Hit@k={rows[-1]['hit_at_k']:.3f} MRR={rows[-1]['mrr']:.3f}")
+    for model, dim in models:
+        for chunk_size in CHUNK_SIZES:
+            s = eval_settings(model, dim, chunk_size, schema_name(model, chunk_size))
+            for top_k in TOP_KS:
+                hit_sum, rr_sum, n = 0.0, 0.0, 0
+                for q in QUESTIONS:
+                    if q["type"] == "absent" or not q["expected_pages"]:
+                        continue
+                    hits = search(q["question"], top_k=top_k, settings=s)
+                    pages = [h.page_number for h in hits]
+                    hit, rr = retrieval_metrics(pages, q["expected_pages"], top_k)
+                    hit_sum += hit
+                    rr_sum += rr
+                    n += 1
+                rows.append({
+                    "model": model, "chunk_size": chunk_size, "top_k": top_k,
+                    "hit_at_k": hit_sum / n, "mrr": rr_sum / n, "n_questions": n,
+                })
+                print(f"[retrieval] {model.split('/')[-1]} c{chunk_size} k{top_k}: "
+                      f"Hit@k={rows[-1]['hit_at_k']:.3f} MRR={rows[-1]['mrr']:.3f}")
     write_csv("retrieval_results.csv", rows)
 
 

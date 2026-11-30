@@ -45,30 +45,34 @@ def make_heatmap() -> None:
     import matplotlib.pyplot as plt
     import numpy as np
 
-    rows = {(int(r["chunk_size"]), int(r["top_k"])): r for r in read_csv("retrieval_results.csv")}
-    if not rows:
+    all_rows = read_csv("retrieval_results.csv")
+    if not all_rows:
         print("retrieval_results.csv yok; ısı haritası atlandı")
         return
-
-    for metric, fname in [("hit_at_k", "heatmap_hitk.png"), ("mrr", "heatmap_mrr.png")]:
-        grid = np.zeros((len(CHUNK_SIZES), len(TOP_KS)))
-        for i, c in enumerate(CHUNK_SIZES):
-            for j, k in enumerate(TOP_KS):
-                if (c, k) in rows:
-                    grid[i, j] = float(rows[(c, k)][metric])
-        fig, ax = plt.subplots(figsize=(6, 4.5))
-        im = ax.imshow(grid, cmap="viridis", vmin=0, vmax=1, aspect="auto")
-        ax.set_xticks(range(len(TOP_KS)), [f"k={k}" for k in TOP_KS])
-        ax.set_yticks(range(len(CHUNK_SIZES)), [f"chunk={c}" for c in CHUNK_SIZES])
-        for i in range(len(CHUNK_SIZES)):
-            for j in range(len(TOP_KS)):
-                ax.text(j, i, f"{grid[i, j]:.2f}", ha="center", va="center", color="white")
-        ax.set_title(f"Retrieval {metric.upper()} (bge-m3)")
-        fig.colorbar(im, ax=ax)
-        fig.tight_layout()
-        fig.savefig(RESULTS / fname, dpi=120)
-        plt.close(fig)
-        print(f"grafiği üretildi: {fname}")
+    models = sorted({r["model"] for r in all_rows})
+    for model in models:
+        rows = {(int(r["chunk_size"]), int(r["top_k"])): r
+                for r in all_rows if r["model"] == model}
+        tag = model.split("/")[-1][:20]
+        for metric, fname in [("hit_at_k", f"heatmap_hitk_{tag}.png"), ("mrr", f"heatmap_mrr_{tag}.png")]:
+            grid = np.zeros((len(CHUNK_SIZES), len(TOP_KS)))
+            for i, c in enumerate(CHUNK_SIZES):
+                for j, k in enumerate(TOP_KS):
+                    if (c, k) in rows:
+                        grid[i, j] = float(rows[(c, k)][metric])
+            fig, ax = plt.subplots(figsize=(6, 4.5))
+            im = ax.imshow(grid, cmap="viridis", vmin=0, vmax=1, aspect="auto")
+            ax.set_xticks(range(len(TOP_KS)), [f"k={k}" for k in TOP_KS])
+            ax.set_yticks(range(len(CHUNK_SIZES)), [f"chunk={c}" for c in CHUNK_SIZES])
+            for i in range(len(CHUNK_SIZES)):
+                for j in range(len(TOP_KS)):
+                    ax.text(j, i, f"{grid[i, j]:.2f}", ha="center", va="center", color="white")
+            ax.set_title(f"Retrieval {metric.upper()} ({tag})")
+            fig.colorbar(im, ax=ax)
+            fig.tight_layout()
+            fig.savefig(RESULTS / fname, dpi=120)
+            plt.close(fig)
+            print(f"grafiği üretildi: {fname}")
 
 
 def make_rag_vs_norag(llm: str) -> None:
@@ -121,12 +125,13 @@ def make_metrics_summary() -> None:
     lines = [
         "# Özet Metrikler",
         "",
-        "| chunk | top_k | Hit@k | MRR |",
-        "|---|---|---|---|",
+        "| model | chunk | top_k | Hit@k | MRR |",
+        "|---|---|---|---|---|",
     ]
-    for r in sorted(rows, key=lambda r: (int(r["chunk_size"]), int(r["top_k"]))):
-        lines.append(f"| {r['chunk_size']} | {r['top_k']} | {f(r['hit_at_k'])} | {f(r['mrr'])} |")
-    lines += ["", f"En iyi: chunk={best['chunk_size']}, top_k={best['top_k']} (MRR={f(best['mrr'])})"]
+    for r in sorted(rows, key=lambda r: (r["model"], int(r["chunk_size"]), int(r["top_k"]))):
+        lines.append(f"| {r['model'].split('/')[-1]} | {r['chunk_size']} | {r['top_k']} | {f(r['hit_at_k'])} | {f(r['mrr'])} |")
+    best = max(rows, key=lambda r: float(r["mrr"]))
+    lines += ["", f"En iyi: {best['model'].split('/')[-1]}, chunk={best['chunk_size']}, top_k={best['top_k']} (MRR={f(best['mrr'])})"]
     write_text("results_summary.md", "\n".join(lines))
 
 
@@ -156,18 +161,18 @@ def make_report(llm: str) -> None:
         best = max(rows, key=lambda r: float(r["mrr"]))
         worst = min(rows, key=lambda r: float(r["mrr"]))
         lines += [
-            "## Retrieval (Hit@k / MRR — bge-m3)",
+            "## Retrieval (Hit@k / MRR)",
             "",
-            "| chunk | top_k | Hit@k | MRR |",
-            "|---|---|---|---|",
+            "| model | chunk | top_k | Hit@k | MRR |",
+            "|---|---|---|---|---|",
         ]
-        for r in sorted(rows, key=lambda r: (int(r["chunk_size"]), int(r["top_k"]))):
-            lines.append(f"| {r['chunk_size']} | {r['top_k']} | {f(r['hit_at_k'])} | {f(r['mrr'])} |")
+        for r in sorted(rows, key=lambda r: (r["model"], int(r["chunk_size"]), int(r["top_k"]))):
+            lines.append(f"| {r['model'].split('/')[-1]} | {r['chunk_size']} | {r['top_k']} | {f(r['hit_at_k'])} | {f(r['mrr'])} |")
         lines += [
             "",
-            f"**En iyi konfigürasyon:** chunk={best['chunk_size']}, top_k={best['top_k']} "
+            f"**En iyi konfigürasyon:** {best['model'].split('/')[-1]}, chunk={best['chunk_size']}, top_k={best['top_k']} "
             f"(Hit@k={f(best['hit_at_k'])}, MRR={f(best['mrr'])}).",
-            f"En zayıf: chunk={worst['chunk_size']}, top_k={worst['top_k']} (MRR={f(worst['mrr'])}).",
+            f"En zayıf: {worst['model'].split('/')[-1]}, chunk={worst['chunk_size']}, top_k={worst['top_k']} (MRR={f(worst['mrr'])}).",
             "",
             "Yorum: küçük chunk'lar bağlamı daraltırken büyük chunk'lar tek sayfa içinde daha zengin",
             "bağlam taşır; ancak çok büyük chunk'lar soru ile alakasız içerik bindirip skoru düşürebilir.",
@@ -202,7 +207,7 @@ def make_report(llm: str) -> None:
             "",
             "## Grafikler",
             "",
-            "- `heatmap_hitk.png`, `heatmap_mrr.png`: konfigürasyon ısı haritaları",
+            "- `heatmap_hitk_*.png`, `heatmap_mrr_*.png`: konfigürasyon ısı haritaları (model bazlı)",
             "- `rag_vs_norag.png`: RAG'li vs RAG'siz karşılaştırma",
             "- `manual_review.csv`: manuel doğrulama için 15 örnek",
             "",
