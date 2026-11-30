@@ -8,7 +8,7 @@ from typing import Iterator
 import psycopg
 from psycopg_pool import ConnectionPool
 
-from config import Settings, get_settings
+from app.config import Settings, get_settings
 
 _pools: dict[str, ConnectionPool] = {}
 
@@ -84,6 +84,24 @@ def init_schema(settings: Settings | None = None) -> None:
               ON chunks (document_id)
             """
         )
+        # Hibrit arama için tam metin kolonu (Türkçe konfig; yoksa simple'a düşer).
+        try:
+            cur.execute(
+                """
+                ALTER TABLE chunks ADD COLUMN IF NOT EXISTS content_tsv tsvector
+                  GENERATED ALWAYS AS (to_tsvector('turkish', content)) STORED
+                """
+            )
+            cur.execute("CREATE INDEX IF NOT EXISTS chunks_content_tsv_gin ON chunks USING gin (content_tsv)")
+        except psycopg.errors.UndefinedObject:
+            conn.rollback()
+            cur.execute(
+                """
+                ALTER TABLE chunks ADD COLUMN IF NOT EXISTS content_tsv tsvector
+                  GENERATED ALWAYS AS (to_tsvector('simple', content)) STORED
+                """
+            )
+            cur.execute("CREATE INDEX IF NOT EXISTS chunks_content_tsv_gin ON chunks USING gin (content_tsv)")
     conn.commit()
 
 

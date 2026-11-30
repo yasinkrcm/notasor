@@ -10,9 +10,9 @@ from __future__ import annotations
 import argparse
 import sys
 
-from db import init_schema
-from generator import GenerationResult, OllamaError, generate
-from retriever import search
+from app.db import init_schema
+from app.generator import GenerationResult, OllamaError, generate
+from app.retriever import search
 
 
 def print_result(result: GenerationResult) -> None:

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ingest import chunk_page_text, split_sentences
+from app.ingest import chunk_page_text, split_sentences
 
 
 class TestChunking:

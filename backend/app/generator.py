@@ -8,8 +8,8 @@ from typing import Iterator, Sequence
 
 import requests
 
-from config import Settings, get_settings
-from retriever import SearchHit
+from app.config import Settings, get_settings
+from app.retriever import SearchHit
 
 NOT_FOUND_MESSAGE = "Dokümanda bu bilgi bulunamadı."
 
@@ -123,3 +123,39 @@ def generate(
         SourceRef(h.filename, h.page_number, h.content, h.score) for h in sources
     ]
     return GenerationResult(answer=answer, sources=source_refs)
+
+
+REWRITE_SYSTEM_PROMPT = (
+    "Sen bir soru yeniden yazma asistanısın. Verilen sohbet geçmişine göre "
+    "kullanıcının son sorusunu, bağlamdan bağımsız tek başına anlamlı bir "
+    "soruya dönüştür. Sadece yeniden yazılmış soruyu yaz, başka hiçbir şey yazma. "
+    "Zamirleri ('o', 'bu', 'onun') geçmişteki varlıklarla değiştir."
+)
+
+
+def rewrite_question(
+    question: str,
+    history: Sequence[dict],
+    model: str | None = None,
+    settings: Settings | None = None,
+) -> str:
+    """Takip sorusunu sohbet geçmişini kullanarak tek başına anlamlı soruya çevirir.
+
+    Geçmiş boşsa veya LLM hatası olursa orijinal soru döner.
+    """
+    if not history:
+        return question
+    turns = [
+        f"{m['role']}: {m['content'][:300]}"
+        for m in history[-6:]  # son 3 tur yeterli
+    ]
+    messages = [
+        {"role": "system", "content": REWRITE_SYSTEM_PROMPT},
+        {"role": "user", "content": "\n".join(turns) + f"\n\nSON SORU: {question}\n\nYENİDEN YAZILMIŞ SORU:"},
+    ]
+    try:
+        rewritten = "".join(chat_stream(messages, model=model, settings=settings)).strip()
+        rewritten = rewritten.strip('"')
+        return rewritten if rewritten else question
+    except OllamaError:
+        return question

@@ -5,13 +5,13 @@ from __future__ import annotations
 import psycopg
 import pytest
 
-from retriever import search
+from app.retriever import search
 
 
 @pytest.fixture(scope="module")
 def indexed_docs(test_settings, sample_pdf):
     """İki farklı belge ingest eder (module scope: bir kez)."""
-    from ingest import ingest_pdf, sha256_file
+    from app.ingest import ingest_pdf, sha256_file
 
     # Aynı hash engeline takılmamak için ikinci kopyayı farklı içerikle üret
     import shutil
@@ -56,3 +56,18 @@ class TestSearch:
         # Boş sorgu: sonuç gelmez ya da çok düşük skorlu gelir; hata atmamalı
         hits = search("", top_k=3, settings=test_settings)
         assert isinstance(hits, list)
+
+    def test_hybrid_fused_scores_are_rrf(self, indexed_docs, test_settings):
+        """Hibrit modda skorlar RRF olmalı (eski cosine skoru sızmamalı)."""
+        hits = search("Osmanli Imparatorlugu", top_k=5, settings=test_settings)
+        upper = 2.0 / (test_settings.rrf_k + 1)
+        assert all(h.score <= upper + 1e-9 for h in hits), \
+            f"RRF üst sınırı aşıldı: {[h.score for h in hits]}"
+
+    def test_fts_or_semantics_finds_short_matches(self, indexed_docs, test_settings):
+        """FTS kelimeleri OR bağlamalı: tek kelime bile eşleşmeli."""
+        from app.retriever import _fts_search
+
+        hits = _fts_search("Bursa", 5, None, test_settings)
+        assert hits, "OR bağlantılı FTS hiç sonuç dönmedi"
+        assert any("Bursa" in h.content for h in hits)

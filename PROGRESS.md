@@ -42,3 +42,15 @@
 - `init_schema()` iki kez koşuldu, idempotent — hatasız.
 - Not: `psycopg[pool]` extra'sı ilk koşuda eksik fark edildi, requirements'a eklendi.
 - Kabul kriterleri: ✅ DB kalktı, ✅ init_schema idempotent.
+
+## Aşama 7 — Docker + FastAPI/Next.js yeniden yapılandırma ✅
+- **Yapı**: `backend/` (FastAPI, `app/` paketi, tests) + `frontend/` (Next.js 14). Streamlit kaldırıldı.
+- **Docker**: db + ollama + backend + frontend servisleri; model/veri named volume'lar; healthcheck'ler.
+- **Sohbet geçmişi**: `chat_sessions`/`chat_messages` (PostgreSQL, sources JSONB); oturum listeleme/geçiş/silme; ilk kullanıcı mesajı oturum başlığı olur.
+- **Takip sorusu yeniden yazma**: geçmişin son 3 turu ile LLM rewrite; hata durumunda orijinal soru.
+- **Hibrit arama**: PostgreSQL FTS (türkish konfig; `plainto_tsquery` AND sorunu → kelime bazlı OR + ts_rank toplamı) + cosine → RRF (k=60).
+  - Bulunan ve düzeltilen hata: `_rrf_fuse` füzyon skorunu hit'e yazmıyordu (eski cosine skoru sızıyordu) → regresyon testi eklendi.
+- **Reranking**: `bge-reranker-v2-m3` CrossEncoder, `RERANK_ENABLED=0` varsayılan; model yoksa sessiz düşüş.
+- **OCR**: metin çıkmayan sayfalarda Tesseract (tur+eng, 200 DPI); Docker imajında kurulu, `OCR_ENABLED` ile yönetilir.
+- **Doğrulama**: backend 38/38 test yeşil; `uvicorn` health/chat/sessions uçları canlı test edildi; SSE akışı frontend proxy üzerinden uçtan uca koştu; Next.js production build başarılı.
+- **Not**: frontend varsayılan portu 3000'de kullanıcının başka konteyneri vardı → 3100 ile test edildi.

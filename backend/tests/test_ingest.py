@@ -5,7 +5,7 @@ from __future__ import annotations
 import psycopg
 import pytest
 
-from ingest import extract_pages, ingest_pdf, sha256_file
+from app.ingest import extract_pages, ingest_pdf, sha256_file
 
 
 @pytest.fixture(autouse=True)
@@ -63,8 +63,8 @@ class TestIngest:
                 assert content.replace("\n", " ") in source
 
     def test_delete_document_cascades(self, sample_pdf, ingest_settings):
-        from ingest import delete_document, get_document_by_hash
-        from db import get_connection
+        from app.ingest import delete_document, get_document_by_hash
+        from app.db import get_connection
 
         res = ingest_pdf(sample_pdf, ingest_settings)
         delete_document(res.document_id, ingest_settings)

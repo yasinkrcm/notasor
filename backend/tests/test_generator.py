@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
-from generator import NOT_FOUND_MESSAGE, SYSTEM_PROMPT, GenerationResult, build_context, build_user_prompt, generate
-from retriever import SearchHit
+from app.generator import NOT_FOUND_MESSAGE, SYSTEM_PROMPT, GenerationResult, build_context, build_user_prompt, generate
+from app.retriever import SearchHit
 
 
 def make_hits() -> list[SearchHit]:
@@ -43,7 +43,7 @@ class TestPrompt:
 class TestGenerate:
     def test_generate_collects_stream(self, test_settings):
         fake = iter(["Osmanli ", "1299", "'da kuruldu."])
-        with patch("generator.chat_stream", return_value=fake):
+        with patch("app.generator.chat_stream", return_value=fake):
             result = generate("Osmanlı ne zaman kuruldu?", make_hits(), settings=test_settings)
         assert isinstance(result, GenerationResult)
         assert result.answer == "Osmanli 1299'da kuruldu."
@@ -51,7 +51,7 @@ class TestGenerate:
         assert result.sources[0].page_number == 3
 
     def test_sources_are_structural(self, test_settings):
-        with patch("generator.chat_stream", return_value=iter(["cevap"])):
+        with patch("app.generator.chat_stream", return_value=iter(["cevap"])):
             result = generate("soru", make_hits(), settings=test_settings)
         src = result.sources[0]
         assert src.filename == "ders.pdf"

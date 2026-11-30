@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unicodedata
 
-from ingest import (
+from app.ingest import (
     clean_page_text,
     find_repeated_lines,
     join_hyphenated,

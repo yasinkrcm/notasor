@@ -7,8 +7,8 @@ from pathlib import Path
 import psycopg
 import pytest
 
-from config import Settings, get_settings
-from db import init_schema, reset_pool
+from app.config import Settings, get_settings
+from app.db import init_schema, reset_pool
 
 TEST_DIR = Path(__file__).parent
 

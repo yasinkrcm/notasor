@@ -63,6 +63,13 @@ class Settings:
 
     # Retrieval
     top_k: int = 5
+    hybrid_search: bool = True
+    rrf_k: int = 60
+    rerank_enabled: bool = False
+    reranker_model: str = "BAAI/bge-reranker-v2-m3"
+
+    # OCR (taranmış sayfalar)
+    ocr_enabled: bool = True
 
     # Deneysel tekrarlanabilirlik
     seed: int = 42
@@ -86,6 +93,11 @@ class Settings:
             llm_model=os.getenv("LLM_MODEL", "qwen2.5:7b"),
             llm_temperature=_float_env("LLM_TEMPERATURE", 0.1),
             top_k=_int_env("TOP_K", 5),
+            hybrid_search=os.getenv("HYBRID_SEARCH", "1") not in ("0", "false", "False"),
+            rrf_k=_int_env("RRF_K", 60),
+            rerank_enabled=os.getenv("RERANK_ENABLED", "0") in ("1", "true", "True"),
+            reranker_model=os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3"),
+            ocr_enabled=os.getenv("OCR_ENABLED", "1") not in ("0", "false", "False"),
             seed=_int_env("SEED", 42),
         )
 

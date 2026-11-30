@@ -19,3 +19,10 @@
 | D15 | Absent sorularda judge skoru deterministik: cevap canonical "bulunamadı" metnini içeriyorsa 2, aksi 0 | LLM-as-judge referans cevapsız sorularda güvenilmez; davranış testi deterministik olmalı. RAG'siz baseline'da "bilmiyorum" içermesi yeterli. |
 | D16 | Judge çapraz model: qwen cevapları llama ile, llama cevapları qwen ile puanlandı | Bias azaltma; yine de çapraz değerlendirme çifte standart riski taşır — `manual_review.csv` ile manuel doğrulama için 15 örnek üretildi. |
 | D17 | Eval soru seti 73 soru (hedef 40-50 idi) | 3 doküman × sayfa başına kapsayıcı sorular yazılınca doğal olarak büyüdü; absent oranı %22 (hedef ≥%15). Fazlası metrik güvenilirliğini artırır. |
+| D18 | Streamlit yerine FastAPI + Next.js (App Router) | Kullanıcı isteği; backend/frontend ayrımı, sürdürülebilir arayüz, SSE ile streaming. |
+| D19 | Sohbet geçmişi PostgreSQL'de (chat_sessions/chat_messages, sources JSONB) | Kalıcı, sorgulanabilir, silme CASCADE; localStorage yerine çok cihaz uyumlu. |
+| D20 | Takip soruları LLM ile yeniden yazılır (son 3 tur) | "O ne zaman?" gibi zamirli sorular retrieval'da başarısız; küçük prompt maliyeti, hata durumunda orijinal soru kullanılır. |
+| D21 | Hibrit arama: PostgreSQL FTS (türkish konfig, kelimeler OR) + cosine, RRF (k=60) | plainto_tsquery AND bağladığı için çok kelimeli sorularda boş döner; OR + ts_rank toplamı ve RRF tam eşleşmeleri kurtarır. |
+| D22 | Reranking opsiyonel (RERANK_ENABLED, aday havuzu top_k×4) | bge-reranker-v2-m3 ~2.2 GB; model yoksa akış sessizce vektör sırasına düşer. |
+| D23 | OCR: boş sayfalarda Tesseract (tur+eng, 200 DPI), OCR_ENABLED ile kapatılabilir | Docker imajında kurulu; yerelde tesseract yoksa sayfa uyarıyla atlanır. |
+| D24 | Frontend port 3000 meşgulse 3100 kullanılır | Kullanıcının diğer Next.js projeleriyle çakışmaması için. |

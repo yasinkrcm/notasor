@@ -21,8 +21,8 @@ import fitz  # PyMuPDF
 import numpy as np
 import psycopg
 
-from config import Settings, get_settings
-from db import get_connection
+from app.config import Settings, get_settings
+from app.db import get_connection
 
 ProgressCallback = Callable[[str, int, int], None]
 
@@ -132,21 +132,53 @@ def strip_repeated_lines(text: str, repeated: set[str]) -> str:
     return "\n".join(lines).strip()
 
 
-def extract_pages(pdf_path: str | Path) -> tuple[list[str], list[int]]:
+def _ocr_page(page: "fitz.Page", settings: Settings) -> str:
+    """Sayfayı görüntüye çevirip Tesseract ile metin çıkarır (Türkçe+İngilizce)."""
+    import io
+
+    import pytesseract
+    from PIL import Image
+
+    pix = page.get_pixmap(dpi=200)
+    image = Image.open(io.BytesIO(pix.tobytes("png")))
+    try:
+        return pytesseract.image_to_string(image, lang="tur+eng")
+    except pytesseract.TesseractError:
+        return pytesseract.image_to_string(image, lang="eng")
+
+
+def extract_pages(
+    pdf_path: str | Path,
+    settings: Settings | None = None,
+    progress: ProgressCallback | None = None,
+) -> tuple[list[str], list[int]]:
     """PDF'ten sayfa sayfa temizlenmiş metin çıkarır.
 
+    Metin çıkmayan (taranmış) sayfalarda ``settings.ocr_enabled`` açıksa
+    Tesseract OCR denenir; OCR başarısızsa sayfa uyarı listesine girer.
+
     Returns:
-        (temizlenmiş sayfa metinleri, metin çıkaramayan sayfa numaraları).
-        Taranmış (görüntü tabanlı) sayfalar metin vermez ve uyarı listesine girer.
+        (temizlenmiş sayfa metinleri, metin çıkarılamayan sayfa numaraları).
     """
+    s = settings or get_settings()
     empty_pages: list[int] = []
     raw_pages: list[str] = []
     with fitz.open(pdf_path) as doc:
-        for page in doc:
+        for page_no, page in enumerate(doc, start=1):
             blocks = page.get_text("blocks")
             blocks.sort(key=lambda b: (b[1], b[0]))  # okuma sırası: üstten alta, soldan sağa
             text = "\n".join(b[4] for b in blocks if b[4].strip())
-            raw_pages.append(clean_page_text(text))
+            text = clean_page_text(text)
+            if len(text.strip()) < 20 and s.ocr_enabled:
+                try:
+                    ocr_text = clean_page_text(_ocr_page(page, s))
+                    if ocr_text:
+                        text = ocr_text
+                except Exception as e:  # noqa: BLE001 — OCR opsiyonel, tesseract kurulu değilse sessiz geç
+                    print(f"UYARI: sayfa {page_no} OCR başarısız ({e})")
+            if progress:
+                progress("extract", page_no, doc.page_count)
+            raw_pages.append(text)
     for i, text in enumerate(raw_pages, start=1):
         if len(text.strip()) < 20:
             empty_pages.append(i)
@@ -229,7 +261,7 @@ def embed_texts(texts: Sequence[str], settings: Settings, progress: ProgressCall
 
     Model tek kez yüklenir (modül düzeyinde cache). GPU (CUDA/MPS) varsa kullanılır.
     """
-    from embeddings import get_encoder_from_settings  # yerel import: ağır modeli tembel yükle
+    from app.embeddings import get_encoder_from_settings  # yerel import: ağır modeli tembel yükle
 
     if not texts:
         return np.zeros((0, settings.embedding_dim), dtype=np.float32)
@@ -288,7 +320,7 @@ def ingest_pdf(
 
         if progress:
             progress("extract", 0, 1)
-        pages, empty_pages = extract_pages(path)
+        pages, empty_pages = extract_pages(path, s, progress)
         page_count = len(pages)
 
         with conn.cursor() as cur:

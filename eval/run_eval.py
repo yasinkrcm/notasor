@@ -22,9 +22,9 @@ import time
 from pathlib import Path
 
 EVAL_DIR = Path(__file__).parent
-PROJECT_ROOT = EVAL_DIR.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+BACKEND_DIR = EVAL_DIR.parent / "backend"
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
 
 RESULTS_DIR = EVAL_DIR / "results"
 QUESTIONS = json.loads((EVAL_DIR / "questions.json").read_text(encoding="utf-8"))
@@ -36,7 +36,7 @@ NOT_FOUND = "Dokümanda bu bilgi bulunamadı."
 
 
 def eval_settings(model: str, dim: int, chunk_size: int, schema: str):
-    from config import Settings, get_settings
+    from app.config import Settings, get_settings
 
     base = get_settings()
     return Settings(
@@ -61,8 +61,8 @@ def ensure_schema(s) -> None:
 
 # --- Faz 1: ingest -----------------------------------------------------------
 def phase_ingest() -> None:
-    from db import init_schema
-    from ingest import ingest_pdf
+    from app.db import init_schema
+    from app.ingest import ingest_pdf
 
     models = [
         ("BAAI/bge-m3", 1024),
@@ -94,7 +94,7 @@ def retrieval_metrics(ranked_pages: list[int], expected: list[int], k: int) -> t
 
 
 def phase_retrieval() -> None:
-    from retriever import search
+    from app.retriever import search
 
     models = [
         ("BAAI/bge-m3", 1024),
@@ -126,8 +126,8 @@ def phase_retrieval() -> None:
 
 # --- Faz 3: cevaplar ---------------------------------------------------------
 def rag_answer(question: str, s, top_k: int, llm: str) -> tuple[str, list[dict]]:
-    from generator import generate
-    from retriever import search
+    from app.generator import generate
+    from app.retriever import search
 
     hits = search(question, top_k=top_k, settings=s)
     result = generate(question, hits, model=llm, settings=s)
@@ -137,7 +137,7 @@ def rag_answer(question: str, s, top_k: int, llm: str) -> tuple[str, list[dict]]
 
 
 def no_rag_answer(question: str, llm: str) -> str:
-    from generator import chat_stream
+    from app.generator import chat_stream
 
     messages = [
         {"role": "system", "content": "Kısa ve net cevap ver. Bilmediğin konuda tahmin yapma, bilmiyorsan bilmiyorum de."},
@@ -147,7 +147,7 @@ def no_rag_answer(question: str, llm: str) -> str:
 
 
 def phase_answers(llm: str) -> None:
-    from db import reset_pool
+    from app.db import reset_pool
 
     model, dim = "BAAI/bge-m3", 1024
     rng = random.Random(42)
@@ -214,7 +214,7 @@ Sadece tek bir sayı (0, 1 veya 2) yaz."""
 
 
 def judge_score(question: str, reference: str, candidate: str, judge_model: str) -> int | None:
-    from generator import chat_stream
+    from app.generator import chat_stream
 
     user = f"SORU: {question}\nREFERANS CEVAP: {reference or '(referans yok)'}\nADAY CEVAP: {candidate}"
     out = "".join(chat_stream(
@@ -286,7 +286,9 @@ def main() -> None:
     parser.add_argument("--judge", default="llama3.1:8b", help="Judge modeli")
     args = parser.parse_args()
 
-    llm = args.llm or __import__("config").get_settings().llm_model
+    from app.config import get_settings
+
+    llm = args.llm or get_settings().llm_model
 
     if args.phase in ("ingest", "all"):
         phase_ingest()
