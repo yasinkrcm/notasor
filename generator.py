@@ -1,0 +1,125 @@
+"""Ollama LLM ile cevap üretimi: prompt oluşturma, streaming, kaynak listesi."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from typing import Iterator, Sequence
+
+import requests
+
+from config import Settings, get_settings
+from retriever import SearchHit
+
+NOT_FOUND_MESSAGE = "Dokümanda bu bilgi bulunamadı."
+
+SYSTEM_PROMPT = (
+    "Yalnızca verilen bağlamdan cevap ver. Cevap bağlamda yoksa "
+    f"'{NOT_FOUND_MESSAGE}' de. Cevabı Türkçe ver (soru başka dildeyse o dilde). "
+    "Bağlamdaki bilgileri kendi bilgilerinle tamamlama; uydurma. "
+    "Cevabı kısa ve net, paragraf halinde ver."
+)
+
+
+@dataclass
+class SourceRef:
+    """Cevapta kullanılan tek bir kaynak chunk'ı."""
+
+    filename: str
+    page_number: int
+    content: str
+    score: float
+
+    def header(self) -> str:
+        return f"[Dosya: {self.filename} | Sayfa: {self.page_number}]"
+
+
+@dataclass
+class GenerationResult:
+    """Cevap + yapısal kaynak listesi."""
+
+    answer: str
+    sources: list[SourceRef]
+
+
+class OllamaError(Exception):
+    """Ollama bağlantı/model hataları için anlaşılır sarmalayıcı."""
+
+
+def build_context(sources: Sequence[SearchHit]) -> str:
+    """Chunk'ları ``[Dosya: x.pdf | Sayfa: n]`` başlıklı bağlam bloğuna çevirir."""
+    blocks = [
+        f"{SourceRef(h.filename, h.page_number, h.content, h.score).header()}\n{h.content}"
+        for h in sources
+    ]
+    return "\n\n".join(blocks)
+
+
+def build_user_prompt(question: str, sources: Sequence[SearchHit]) -> str:
+    """Soru + bağlamdan kullanıcı promptu oluşturur."""
+    context = build_context(sources) if sources else "(bağlam boş)"
+    return f"BAĞLAM:\n{context}\n\nSORU: {question}\n\nCEVAP:"
+
+
+def chat_stream(
+    messages: list[dict],
+    model: str | None = None,
+    settings: Settings | None = None,
+) -> Iterator[str]:
+    """Ollama ``/api/chat``'e stream isteği atar; token parçalarını verir."""
+    s = settings or get_settings()
+    url = f"{s.ollama_base_url.rstrip('/')}/api/chat"
+    payload = {
+        "model": model or s.llm_model,
+        "messages": messages,
+        "stream": True,
+        "options": {"temperature": s.llm_temperature},
+    }
+    try:
+        resp = requests.post(url, json=payload, stream=True, timeout=120)
+    except requests.ConnectionError as e:
+        raise OllamaError(
+            f"Ollama'ya bağlanılamadı ({url}). Ollama çalışıyor mu? "
+            "Başlatmak için: 'ollama serve' veya uygulama."
+        ) from e
+    if resp.status_code == 404:
+        raise OllamaError(
+            f"Model bulunamadı: '{payload['model']}'. İndirmek için: "
+            f"'ollama pull {payload['model']}'"
+        )
+    if resp.status_code != 200:
+        raise OllamaError(f"Ollama hatası (HTTP {resp.status_code}): {resp.text[:300]}")
+
+    try:
+        for line in resp.iter_lines():
+            if not line:
+                continue
+            event = json.loads(line)
+            if "error" in event:
+                raise OllamaError(f"Ollama hatası: {event['error']}")
+            piece = event.get("message", {}).get("content", "")
+            if piece:
+                yield piece
+            if event.get("done"):
+                break
+    finally:
+        resp.close()
+
+
+def generate(
+    question: str,
+    sources: Sequence[SearchHit],
+    model: str | None = None,
+    settings: Settings | None = None,
+) -> GenerationResult:
+    """RAG cevabını üretir (streaming, tam metin toplanmış olarak döner)."""
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": build_user_prompt(question, sources)},
+    ]
+    parts = list(chat_stream(messages, model=model, settings=settings))
+    answer = "".join(parts).strip()
+    source_refs = [
+        SourceRef(h.filename, h.page_number, h.content, h.score) for h in sources
+    ]
+    return GenerationResult(answer=answer, sources=source_refs)
