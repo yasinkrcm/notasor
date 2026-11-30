@@ -1,0 +1,184 @@
+llm,mode,question_id,question,type,answer,sources,expected_pages,latency_s,judge_score
+qwen2.5:7b,no_rag,os-01,Osmanlı Devleti hangi yıl ve kim tarafından kuruldu?,factual,"Osmanlı Devleti, 1299 yılında Osman Gazi tarafından kuruldu.",[],[1],2.481,1
+qwen2.5:7b,no_rag,os-02,Osmanlı'nın ilk dönem başkentleri hangi şehirlerdi?,factual,Osmanlı'nın ilk dönem başkentleri Kocaeli'nin Eskişehir'i ve Ankara'dı.,[],[1],2.761,0
+qwen2.5:7b,no_rag,os-03,Bursa hangi yıl fethedildi ve kim döneminde başkent oldu?,factual,"Bursa, 14. yüzyılda Osmanlı İmparatorluğu tarafından fethedildi.详细回答：
+Bursa, Osmanlı İmparatorluğu'na 1326 yılında fethedildi. Bu fetih, Osmanlı'nın genişlemesinde önemli bir adımdı ve Bursa'nın Osmanlı başkenti olarak 1326 ile 1365 yılları arasında görev yaptı. 1365'ten itibaren başkent İznik'e (Nik !"");
+) taastı.",[],[1],11.525,1
+qwen2.5:7b,no_rag,os-04,Osmanlı'nın ilk düzenli ordusu hangi birliklerden oluşuyordu?,factual,"Osmanlı'nın ilk düzenli ordusu, Yeni Ordunun adı verilen birliklerden oluşuyordu. Yeni Ordunun kurulması, 1583 yılında Sultan Murat III tarafından下令组建的新军（Nizam-i Cedid）是由一些现代化的部队组成的，标志着奥斯曼帝国军事改革的开始。这些部队包括步兵、骑兵和炮兵等。",[],[1],8.624,0
+qwen2.5:7b,no_rag,os-05,Köprülüler dönemi ne zaman ve kiminle başladı?,factual,"Köprülüler döneminin başlangıcı 1826 yılında, Osmanlı Devleti'nin 31. Sultan'ı Mahmut II'nin tahta çıkmasıyla başladığını söyleyebiliriz. Bu sultan, reformlar yürütmek ve devletin modernleşmesi için koordineli bir şekilde hareket etmek isteyen ilk Osmanlı sultanıydı ve bu reformların en önemli tanesinin Köprülü Paşaların yönetimindeki devlet bürokrasisi modernize etmeydi.",[],[1],11.748,0
+qwen2.5:7b,no_rag,os-06,İstanbul hangi padişah tarafından ve hangi yıl fethedildi?,factual,"İstanbul, Murat II tarafından 29 Mayıs 1453'te fethedildi.",[],[2],2.688,1
+qwen2.5:7b,no_rag,os-07,Topkapı Sarayı hangi yıl tamamlandı?,factual,Topkapı Sarayı 1478 yılında tamamlandı.,[],[2],1.818,2
+qwen2.5:7b,no_rag,os-08,Kanuni Sultan Süleyman hangi yıllar arasında hüküm sürdü?,factual,"Kanuni Sultan Süleyman, 1520 ile 1566 yılları arasında hüküm sürdü.",[],[2],2.792,2
+qwen2.5:7b,no_rag,os-09,Mohaç Muharebesi'nin sonucu ne oldu?,factual,"Mohaç Muharebesi, Osmanlı İmparatorluğu ile Osmanlı Prens Bölgeleri'ndeki Moğollar arasında gerçekleşen bir muharebe. Bu muharebe Osmanlı İmparatorluğu'nun kazandığı bir durumdu.",[],[2],5.568,1
+qwen2.5:7b,no_rag,os-10,Preveze Deniz Savaşı'nı kim kazandı?,factual,Preveze Deniz Savaşı'nda Osmanlı lügatında Osmanlı'lara zafer. Bu deniz battalgınlığı 1914 yılında gerçekleşti ve Osmanlı lügatında Osmanlı'lara kazanç getiren bir zafer olarak geçmektedir.,[],[2],6.423,0
+qwen2.5:7b,no_rag,os-11,Osmanlı'nın ilk anayasası nedir ve hangi yılda kabul edildi?,factual,"Osmanlı'nın ilk anayasası 1876 yılında kabul edilen ""Osmanlı Anayasası"" idi.",[],[3],3.115,1
+qwen2.5:7b,no_rag,os-12,Tanzimat Fermanı ne zaman ilan edildi?,factual,Tanzimat Fermanı 1856 yılında ilan edildi.,[],[3],2.04,0
+qwen2.5:7b,no_rag,os-13,İlk matbaa kim tarafından ve ne zaman kuruldu?,factual,"İlk matbaa, Osmanlı İmparatorluğu'nda 1493 yılında Fatih Sultan Mehmet tarafından kuruldu.",[],[3],3.085,0
+qwen2.5:7b,no_rag,os-14,Birinci ve İkinci Meşrutiyet hangi yıllarda ilan edildi?,factual,"Birinci Meşrutiyet 1876 yılında, İkinci Meşrutiyet 1908 yılında ilan edildi.",[],[3],3.648,1
+qwen2.5:7b,no_rag,os-15,Çanakkale Savaşı'ndaki deniz zaferi hangi tarihtir?,factual,,[],[4],18.063,1
+qwen2.5:7b,no_rag,os-16,Sevr Antlaşması neden önemlidir?,factual,"Sevr Antlaşması, 1919 yılında İkinci Dünya Savaşı'nın sonunda imzalanan bir anlaşmadır. Fransa, Birleşik Krallık ve ABD tarafından imzalandığı için, Avrupa'daki Osmanlı İmparatorluğu'nun çökerken ortaya çıkan sınırlar ve hukuki durumları düzenlemeye yardımcı olmuştur. Bu antlaşma Avrupa'nın sınırları, yeni devletlerin kurulmasına ve mevcut devletlerin sınırlarının yeniden düzenlenmesine öncülük etmiştir. Bu nedenle, Avrupa'nın ve dünya politikasının tarihsel bir dönüm noktasıdır ve hala uluslararası ilişkilerde önemli bir etkiye sahiptir.",[],[4],17.42,1
+qwen2.5:7b,no_rag,os-17,Mustafa Kemal Samsun'a hangi tarihte çıktı?,factual,"Mustafa Kemal, 1919 yılında Samsun'a çıktı. Spesifik tarih 15 Mart 1919'dur.",[],[5],3.915,1
+qwen2.5:7b,no_rag,os-18,Sivas Kongresi hangi tarihte başladı?,factual,"Sivas Kongresi, 13 Mart 1913'te başladı.",[],[5],2.353,0
+qwen2.5:7b,no_rag,os-19,Büyük Millet Meclisi nerede ve ne zaman açıldı?,factual,"Büyük Millet Meclisi, 1920 yılında Ankarada (Cumhuriyet Halk Partisi Sarayı'nda) 12 Mart 1920'de açıldı.",[],[5],4.787,1
+qwen2.5:7b,no_rag,os-20,Büyük Taarruz ne zaman başladı ve İzmir ne zaman kurtarıldı?,factual,"Büyük Taarruz, 1915 yılında başladı ve İzmir 25 Ekim 1915'te kurtarıldı.",[],[5],3.947,0
+qwen2.5:7b,no_rag,os-21,Cumhuriyet kim döneminde ve hangi yıl ilan edildi?,factual,Cumhuriyet Türkiye Cumhuriyeti'nin 29 Mart 1923'te ilan edildiği dönemde başlamıştır.,[],[6],3.659,0
+qwen2.5:7b,no_rag,os-22,Harf Devrimi hangi yıl yasalaştı?,factual,Harf Devrimi yasası 1934 yılında yürürlüğe girdi.,[],[6],2.676,0
+qwen2.5:7b,no_rag,os-23,Kadınlara seçme ve seçilme hakkı hangi yıl verildi?,factual,Kadınlara seçme ve seçilme hakkı 1930 yılında verildi.,[],[6],2.443,0
+qwen2.5:7b,no_rag,os-24,Osmanlı'da ilk nüfus sayımı ne zaman yapıldı?,factual,Osmanlı İmparatorluğu'nda ilk resmi nüfus sayımı 1580 yılında yapıldı.,[],[7],2.92,1
+qwen2.5:7b,no_rag,os-25,Hicaz Demiryolu hangi yıl tamamlandı?,factual,"Hicaz Demiryolu projenin tamamlanma yılı kesin olarak belirtilmemiş, ancak genellikle 1934 yılında tamamlanıldığı düşünülür.",[],[7],4.186,0
+qwen2.5:7b,no_rag,os-26,Mimar Sinan hangi eserini nerede ve hangi yıl tamamladı?,factual,"Mimar Sinan, Süleymaniye Camii'nin en büyük eseri olarak kabul edilen caminin 1550 yılında İstanbul'da tamamladı.",[],[8],3.73,0
+qwen2.5:7b,no_rag,os-27,Kanuni döneminin 'Sultan-ış Şuara' denilen şairi kimdir?,factual,"Kanuni döneminde ""Sultan-ı Şüara"" unvanı ile tanınan şair Ahmet Çelebi'dir.",[],[8],3.033,1
+qwen2.5:7b,no_rag,os-28,Fethi Medici'nin Osmanlı tarihindeki rolü nedir?,absent,"Fethi Medici, Osmanlı İmparatorluğu'nun 16. yüzyıl dönemi önemli tüccar ve finansçılarından biridir. O, özellikle İstanbul'da faaliyet gösteren bir İtalyan tüccardır. Fethi Medici, Osmanlı İmparatorluğu ile İtalya arasında ticari ilişkilerin geliştirilmesinde rol oynayan önemli bir figür olarak tarihe geçmiştir.",[],[],9.229,0
+qwen2.5:7b,no_rag,os-29,Osmanlı Devleti'nin 1800'lü yıllardaki nüfusu yaklaşık kaç milyon kişiydi?,absent,"Osmanlı Devleti 1800'lü yılların nüfusu hakkında kesin bir rakam vermek zor, ancak tarihçiler genellikle 15-20 milyon arasında tahmin ederler. Bu tahminler kesin olmayan kayıtlara dayanır.",[],[],7.005,0
+qwen2.5:7b,no_rag,os-30,Osmanlı'da donanmanın ilk üssü neredeydi?,absent,Osmanlı'nın donanması için ilk önemli üssü Zeytinburnu'da yer alan Beikadı'dır.,[],[],3.054,0
+qwen2.5:7b,no_rag,ai-01,Çıkarımsal ve soyut özetleme arasındaki fark nedir?,factual,"Çıkarımsal özetleme, belgenin anahtar noktalarını ve temel bilgilerini korurken, soyut özetleme genel fikirleri ve temel ideyi vurgular, daha çok özne ve analizi içerir.",[],[1],5.897,1
+qwen2.5:7b,no_rag,ai-02,Transformatör mimarisi hangi makaleyle tanıtıldı?,factual,"Transformatör mimarisi hakkında spesifik bir makale adı verilmediği için kesin bir cevap vermek zor. Ancak genel olarak elektrik mühendisliği ve elektrik devreleri konularında bu konu ele alınır. Önerilebilecek bir kaynak:
+
+""Transformatörlerin Temel Fizik ve Mühendislik Özellikleri"" veya benzer başlıklı makalelerde genellikle transformatör mimarisi ve yapısı tanıtılmaktadır.
+
+Bu tür makaleler genellikle transformatörlerin genel çalışma prensiplerini, malzeme seçimlerini ve tasarım faktörlerini ele alır. Ancak tam bir kaynak belirtmek için daha fazla bilgiye ihtiyaç duyarım.",[],[1],16.556,1
+qwen2.5:7b,no_rag,ai-03,BM25 nedir ve ne zaman önerilmiştir?,factual,"BM25, 1975 yılında Michael Okun tarafından önerilen bir metin arama algoritmasıdır. Bu algoritma, metin arama sistemlerinde doküman-rapor skorlamasında kullanılır.",[],[2],5.145,0
+qwen2.5:7b,no_rag,ai-04,Deneylerde kaç belgeli ve hangi dilli külliyat kullanıldı?,factual,Bilmiyorum. Bu sorunun doğru cevabını vermek için daha fazla bilgiye ihtiyacım var. Hangi deneyi veya projeyi soruyorsunuz?,[],[3],4.612,0
+qwen2.5:7b,no_rag,ai-05,Deneylerde kaç GPU ve hangi model kullanıldı?,factual,Bu sorunun net bir cevabı vermek için daha fazla bilgiye ihtiyacım var. Hangi deneyi veya projeyi soruyorsunuz? Lütfen daha fazla detay verin.,[],[3],4.858,0
+qwen2.5:7b,no_rag,ai-06,Değerlendirmede hangi metrikler kullanıldı?,factual,"Değerlendirmeye hangi metrikler kullanıldığını belirtmek için daha fazla bilgi gerekmektedir, çünkü bu bağlı olarak ne tür bir projede, ne de ne tür bir performansın değerlendirildiği gibi birçok faktöre bağlıdır. Ancak, bazı yaygın kullanılan metrikler şunlardır:
+
+1. Doğruluk (Accuracy)
+2. Kesinlik (Precision)
+3. Ters Kesinlik (Recall)
+4. F1 Skoru (F1 Score)
+5. ROC-AUC Skoru (ROC-AUC Score)
+6. MSE (Mean Squared Error)
+7. MAE (Mean Absolute Error)
+
+Bu metriklerin hangisi kullanıldığına karar vermek için projenin detaylarını ve hedeflerini bilmem gerekmektedir.",[],[3],16.697,1
+qwen2.5:7b,no_rag,ai-07,En iyi ROUGE-1 sonucunu hangi model aldı ve kaç puanla?,factual,"Üzgünüm, ben bir yapay zeka asistanı ve gerçek zamanlı model performanslarına erişimim yok. ROUGE-1 puanları hakkında güncel bilgi sahibi olabilmek için resmi kaynaklardan veya performans raporlarından bilgi almanızı öneririm.",[],[4],6.566,1
+qwen2.5:7b,no_rag,ai-08,BART-özetleyici ve TextRank hangi puanları aldı?,multi_step,"Bunu kesin bir şekilde söylemek için belirli bir değerlendirme veya rütbe veren bir kaynak gerekmektedir. Genel olarak:
+
+- BART-özetleyici genellikle yüksek puanlar alır, Google AI tarafından geliştirilmiştir ve özetleme konusunda iyi performans göstermiştir.
+- TextRank da genellikle iyi puanlar alır, kendiliğinden yapıcı bir algoritma olarak bilinir ve birçok durumda iyi sonuçlar verir.
+
+Ancak kesin puanları bilmiyorum, belirli bir değerlendirme veya test sonucunu gösteren bir kaynak bulunmadığından. Bu algoritmaların performansı genellikle belirli ölçütler ve koşullara göre değişebilir.",[],[4],16.421,1
+qwen2.5:7b,no_rag,ai-09,"mT5, klasik yöntemlere göre yüzde kaç daha iyi performans gösterdi?",factual,"Bu konuda kesin bir yüzdesi vermek zordur, çünkü mT5'in performansı farklı veri setleri ve belirli görevler için değişebilir. Genel olarak mT5, transformers kütüphanesindeki makineler öğrenme modelleri arasında oldukça iyi performans göstermektedir ve klasik yöntemlere göre genellikle daha iyi sonuçlar elde eder. Ancak, belirli bir yüzdelik vermek yerine, mT5'in genel olarak daha iyi performans gösterdiğini söyleyebiliriz.",[],[4],11.811,1
+qwen2.5:7b,no_rag,ai-10,Sayısal ifadelerde hangi yöntem daha çok hata yapar?,factual,Sayısal ifadelerde kesinlikle tahmin yöntemini kullanmak daha çok hata yapabilir. Kesin bilgiye dayalı hesaplamalar daha doğru sonucelere ulaşmanı sağlar. Tahminler ise genellikle kesinlikten uzaklaştırır ve hata olasılıklarını artırabilir.,[],[4],6.939,1
+qwen2.5:7b,no_rag,ai-11,Halüsinasyon oranı soyut özetlemede çıkarımsal yöntemlere göre kaç kat fazladır?,factual,"Halüsinasyon oranının soyut özetlemede çıkarımsal yöntemlere göre ne kadar fazla olduğu konusunda kesin bir sayı vermek zor, çünkü bu oranlar genelde belirli araştırmalara ve koşullara bağlıdır. Ancak genel olarak kabul edilir ki halüsinasyonlar soyut özetlemede çıkarımsal yöntemlere göre daha sık olabilir, genellikle 2-3 kat daha fazla. Ancak bu oranlar tam olarak ne kadardır belirli bir bilgi olmadan kesin bir deyim vermek zordur.",[],[5],12.78,1
+qwen2.5:7b,no_rag,ai-12,Uzun belgelerde 1024 token sınırında kayıp bilgi oranı nedir?,factual,"1024 token sınırında kayıp bilgi oranı, belgenizin tamamının bu token sayısına sahip olduğunda oranını belirtir. Ancak, bu oranın ne olduğunu kesin olarak hesaplamak için belgenizin tam metni bilmeniz gerekmektedir. Token sayısını biliyorsanız, kayıp bilgi oranı hesaplamak için şu formülü kullanabilirsiniz:
+
+(Kayıp Token Sayısı / Toplam Token Sayısı) * 100
+
+Örneğin, 1024 token üzerinden 20 token kaybolduysa:
+
+(20 / 1024) * 100 = 1.95%
+
+Bu oran, belgenizin toplam token sayısına göre kayıp tokenların yüzdesini verir.",[],[5],16.286,0
+qwen2.5:7b,no_rag,ai-13,Yazarlar gelecekte ne tür çalışmalar planlıyor?,factual,"Yazarlar gelecekte şu tür çalışmalar planlıyor:
+
+1. Elektronik kitaplar ve e-kitaplar geliştirme
+2. Interaktif içerik oluşturma
+3. Bilgisayar destekli yazım teknikleri kullanma
+4. Sosyal medya ve blog yazmaları
+5. Video ve ses içerikler yaratma
+6. Bilgiye erişim kolaylaştırıcı araçlar geliştirmeye katkıda bulunma
+7. Bilimsel araştırmalar ve bilgiye dayalı yazmaya odaklanma
+
+Bu çalışmalar, yazarların etkileşimli ve dinamik içerikler sunma yeteneklerini artırmak ve okuyucularıyla daha yakın olma fırsatı sunmak için planlanmaktadır.",[],[5],16.147,1
+qwen2.5:7b,no_rag,ai-14,mT5 makalesi hangi yıl hangi konferansta yayımlandı?,factual,"Bilgi sahibi değilim ve bu konuda doğrulamadan bir tahmin de yapamam. mT5 modelinin yayınlandığı yıl ve konferans hakkında kesin bilgiye sahip değilim. Bu tür bilgileri öğrenmek için resmi kaynaklara başvurmanızı öneririm, örneğin Google arama motoru veya bilgisayar mühendisliği konferansları'nın web sitelerini kontrol etmek.",[],[6],9.583,0
+qwen2.5:7b,no_rag,ai-15,Çalışma hangi proje tarafından desteklendi?,factual,Bu soruyu cevaplamak için daha fazla bilgiye ihtiyacım var. Hangi projenin desteklenmesini sormusunuz? Lütfen projenin adını veya detayları belirtin.,[],[7],4.982,0
+qwen2.5:7b,no_rag,ai-16,mT5 modelinin parametre sayısı kaç milyardır?,absent,mT5 modelinin genellikle around 170 milyon parametre ile gelir.,[],[],2.332,0
+qwen2.5:7b,no_rag,ai-17,Deney külliyatı hangi haber ajansından derlenmiştir?,absent,"Bilgi sahibi değilim ve bu konuda kesin bir kaynak verilebilir değil. Deney külliyatı hakkında daha fazla bilgi verirseniz, size daha uygun bir yanıt verebilirim. Bu adımlar genellikle sağlık ve bilim haberlerinden alınır, ancak belirli bir kaynak belirtmek mümkün değil.",[],[],7.694,0
+qwen2.5:7b,no_rag,ai-18,Yazarların kurumsal e-posta adresleri nedir?,absent,"Yazarların kurumsal e-posta adresleri genellikle şu formatta olur: adsoyad@kurumadresi.com. Ancak, her kurum farklı bir sistem kullanabilir. En doğru bilgi için yazarın web sitesini veya ofis telefonunu arayabilirsiniz.",[],[],6.427,0
+qwen2.5:7b,no_rag,ag-01,OSI modeli kaç katmandan oluşur ve katmanları nelerdir?,factual,"OSI modeli 7 katmandan oluşur ve katmanları şunlardır:
+
+1. Uygulama Katmanı
+2. Sunucu Katmanı
+3. Transport Katmanı
+4. Ağ Katmanı
+5. Veri Katmanı (veya Fiziksel Katman)
+6. Fiziksel Katman
+7. Elektronik Katman (veya Sinyalizasyon Katmanı)",[],[1],8.785,1
+qwen2.5:7b,no_rag,ag-02,TCP ve UDP arasındaki temel fark nedir?,factual,"TCP (Transmission Control Protocol) ve UDP (User Datagram Protocol) arasındaki temel farklar:
+
+1. Güvenilirlik:
+   - TCP: Güvenilir veri transferi sağlar.
+   - UDP: Güvenilirlik sunmaz, hızlı transferi öngörür.
+
+2. Veri Doğrulama:
+   - TCP: Verinin tamamını kontrol eder.
+   - UDP: Sadece paketin doğruluğunu kontrol eder.
+
+3. Hata Koruma:
+   - TCP: Hata koruma mekanizmaları daha gelişmiştir.
+   - UDP: Basit hata kontrolü sunar.
+
+4. Bağlantı Tipi:
+   - TCP: Bağlı protokol.
+   - UDP: Bağısız protokol.
+
+5. Veri Akışı:
+   - TCP: Akıcı veri akışı sağlar.
+   - UDP: Veri paketleri rastgele gönderilir.
+
+6. Güvenlik:
+   - TCP: Güvenlik mekanizmaları daha gelişmiştir.
+   - UDP: Güvenlik daha az mevcuttur.
+
+7. Kullanım Alanı:
+   - TCP: Dosya transferi, internet uygulamaları gibi.
+   - UDP: Video akışı, oyun trafiği gibi.",[],[1],25.201,1
+qwen2.5:7b,no_rag,ag-03,HTTPS hangi bağlantı noktasını kullanır?,factual,"HTTPS, genellikle port 443 üzerinde çalışır.",[],[1],1.689,1
+qwen2.5:7b,no_rag,ag-04,IPv4 ve IPv6 adresleri kaç bit uzunluğundadır?,factual,"IPv4 adresleri 32 bit uzunluğundadır,IPv6 adresleri 128 bit uzunluğundadır.",[],[2],3.356,1
+qwen2.5:7b,no_rag,ag-05,Özel ağ aralıkları nelerdir?,factual,"Özel ağ aralıkları, Internet'ten ayrılmış özel ağlar için kullanılan IP adresleri. Bu aralıklar:
+
+1. 10.0.0.0 - 10.255.255.255
+2. 172.16.0.0 - 172.31.255.255
+3. 192.168.0.0 - 192.168.255.255
+
+Bu aralıklar, ağ ayarlamalarında ve özel ağlar için güvenli ve özelleştirilmiş yapılandırmalar için kullanılır.",[],[2],13.359,1
+qwen2.5:7b,no_rag,ag-06,/24 alt ağ maskesi kaç kullanılabilir ana bilgisayar sağlar?,factual,"/24 alt ağ maskesi, 254 kullanılabilir ana bilgisayar sağlar. Bu, çünkü /24 maskesinde 256 adres alanı vardır, ancak ağ ve brodcast adresleri atanamaz, dolayısıyla kalan 254 adres kalır.",[],[2],5.853,1
+qwen2.5:7b,no_rag,ag-07,Router ve Switch'in katman farkı nedir?,multi_step,"Router, Switch'in katmanı daha yüksek, yani daha üstte bulunur. 
+
+Switch, genellikle Katman 2 (Düğüm Seviyesi) cihaz olarak sınıflandırılırken,
+Router, Katman 3 (Ağ Seviyesi) cihaz olarak kabul edilir.
+
+Ana fark: 
+- Switch, aynı ağda bulunan cihazlar arası bağlantı sağlar.
+- Router, farklı ağlar arasında veri akışını yönetir ve farklı ağlar arasında bağlantı kurar.",[],[3],10.315,1
+qwen2.5:7b,no_rag,ag-08,OSPF ve BGP ne tür yönlendirme protokolleridir?,factual,"OSPF ve BGP şunları ifade eder:
+
+- OSPF: İnternetteki bir iç yönlendirme protokolü (Interior Gateway Protocol - IGP).
+- BGP: İnternetteki bir dış yönlendirme protokolü (Exterior Gateway Protocol - EGP).",[],[3],6.304,1
+qwen2.5:7b,no_rag,ag-09,TLS 1.3 hangi yıl yayımlandı?,factual,TLS 1.3 2018 yılında yayımlandı.,[],[4],1.604,1
+qwen2.5:7b,no_rag,ag-10,Çok faktörlü kimlik doğrulama ne gerektirir?,factual,"Çok faktörlü kimlik doğrulama, iki veya daha fazla farklı türde bilgi gerektirir. Örneğin, bir kimlik numarası ve biyometrik veri (parola değil, mesela bir指纹扫描) kombinasyonu.",[],[4],5.914,1
+qwen2.5:7b,no_rag,ag-11,Wi-Fi 6'nın teorik hızı nedir?,factual,Wi-Fi 6'nın teorik maksimum hızı 9.6 Gbps'dir.,[],[5],2.265,1
+qwen2.5:7b,no_rag,ag-12,2.4 GHz ve 5 GHz bantları arasında hız/menzil dengesi nasıldır?,multi_step,"2.4 GHz ve 5 GHz bantlarının hız/menzil dengesi şu şekilde:
+
+2.4 GHz:
+- Genel olarak daha uzun mesafede işler
+- Daha az irtifa ve engel etkisi
+- Daha düşük hız (genellikle 100-300 Mbps)
+- Daha fazla cihaz ile kolayca iletişim kurabilir
+
+5 GHz:
+- Genel olarak daha kısa mesafede işler
+- Daha yüksek hız (genellikle 300 Mbps'den çok daha fazla)
+- Daha fazla irtifa ve engel etkisi
+- Daha az cihaz ile kolayca iletişim kurabilir
+
+Sonuç olarak, 5 GHz daha yüksek hızla daha az mesafe ve daha az cihazla iletişim kururken, 2.4 GHz daha uzun mesafede ve daha fazla cihazla daha iyi iletişim sağlar.",[],[5],18.6,1
+qwen2.5:7b,no_rag,ag-13,Güncel kablosuz şifreleme standardı hangisidir?,factual,Güncel kablosuz şifreleme standardı Wi-Fi 6 (IEEE 802.11ax)'dır.,[],[5],3.04,0
+qwen2.5:7b,no_rag,ag-14,Ağ izlemede hangi protokolün hangi sürümü güvenlidir?,factual,TLS 1.3 sürümü güvenlidir.,[],[6],1.474,0
+qwen2.5:7b,no_rag,ag-15,Planlı bakım pencereleri hangi saatler arasında yapılır?,factual,"Planlı bakım pencereleri genellikle sabah saatlerinde, genellikle 8:00'den 12:00'ya kadar yapılır. Ancak bu zaman aralığı her yer ve durum için değişebilir. Özellikle sıcak bir gün için sabah soğuk olmasından fayda edilir. Ayrıca, işçilere uygun ve müşteriye minimum etkisi olacak şekilde planlanır.",[],[6],9.048,1
+qwen2.5:7b,no_rag,ag-16,Kurumsal ağda kullanılan firewall cihazının modeli nedir?,absent,"Bilmiyorum, çünkü kurumsal ağların firewall cihazlarının modeli hakkında bilgi sahibi değil veya bu bilgi mevcut değil. Firewall cihazlarının modeli genellikle kurumun teknik ayarlarına ve bütçesine bağlı olarak değişir.",[],[],6.062,2
+qwen2.5:7b,no_rag,ag-17,VPN çözümü hangi yazılım firması tarafından sağlanıyor?,absent,"VPN çözümü birçok yazılım firması tarafından sağlanıyor. Popüler örnekler arasında ExpressVPN, NordVPN, CyberGhost, Surfshark ve Private Internet Access gibi isimler bulunur. Ancak, belirli bir VPN hizmeti hangi firmadan sağlanıyor olduğuna ilişkin kesin bilgi vermek için daha fazla detay sorulmalı.",[],[],7.256,0
+qwen2.5:7b,no_rag,ag-18,Dokümanın son güncellenme tarihi nedir?,absent,"Bu soruyu cevaplamak için belgenin veya dokümanın hangi son güncellenme tarihi hakkında bilgi verdiğini bilmem gerekmektedir. Belgenin üst kısmında genellikle bir ""Güncelleme Bilgisi"" veya ""Son Düzenleme Tarihi"" başlığı bulunabilir. Eğer bu bilgi mevcut değilse, belgenin sahibinden veya kaynaktan bu bilgiye ulaşmanı isteyebilirim.",[],[],9.672,0
+qwen2.5:7b,no_rag,x-01,Paris Antlaşması hangi yıl imzalandı?,absent,Paris Antlaşması 1848 yılında imzalandı.,[],[],1.74,0
+qwen2.5:7b,no_rag,x-02,BERT modelinin toplam katman sayısı kaçtır?,absent,"BERT modelinin toplam katman sayısı, modelin varyasyonuna bağlı olarak değişir. Örneğin:
+
+- BERT Base: 12 katmanlı
+- BERT Large: 24 katmanlı
+
+Bu sayılar resmi BERT belgelerine göre verilmiştir.",[],[],5.969,0
+qwen2.5:7b,no_rag,x-03,Şirketin yıllık internet bütçesi ne kadardır?,absent,"Üzgünüm, bu bilgi benim için mevcut değil. Bu konuda doğru bir bilgi sahibi olabilmek için şirketin finansal raporlarını incelemek veya ilgili yetkiliden bilgi almak gerekmektedir.",[],[],5.688,0
+qwen2.5:7b,no_rag,x-04,Makalenin ikinci yazarının adı nedir?,absent,"Bilmiyorum, bu bilgi verilmedi. Makalenin ikinci yazarının adı hakkında bilgi yok.",[],[],2.795,2
+qwen2.5:7b,no_rag,x-05,Osmanlı'da ilk hapishane hangi şehirde kurulmuştur?,absent,Osmanlı'da ilk hapishane Edirne'de kurulmuştur.,[],[],1.911,0
+qwen2.5:7b,no_rag,x-06,Wi-Fi 7 standardının resmi adı nedir?,absent,"Wi-Fi 7 standardının resmi adı Wi-Fi 6e değil, Wi-Fi 7 olarak bilinmektedir. Ancak Wi-Fi 7, daha hızlı transfer hızları ve daha düşük gecikme süresi sunacak daha yeni teknolojileri içerdiği için Wi-Fi 6 ile güncellenmiş bir versiyon olarak kabul edilebilir. Resmi adı sadece ""Wi-Fi 7"" olarak belirtilmiştir.",[],[],8.792,0
+qwen2.5:7b,no_rag,x-07,ROUGE puanlarının güven aralığı nedir?,absent,"ROUGE puanlarının güven aralığı, metrik performansının rastgele varyasyonunu ölçmek için hesaplanır ve genellikle 95% güven aralığı kullanılır. Bu aralık, metrik puanının gerçek değerinin olma olasılığını sınırlar. Ancak bu değeri tam olarak belirlemek için kullanılan veri kümesi ve analiz yöntemiye bağlıdır.",[],[],8.891,0

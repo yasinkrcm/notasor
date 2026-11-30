@@ -1,0 +1,105 @@
+llm,mode,question_id,question,type,answer,sources,expected_pages,latency_s
+llama3.1:8b,no_rag,os-01,Osmanlı Devleti hangi yıl ve kim tarafından kuruldu?,factual,Osmanlı Devleti 1299 yılında Osman Bey tarafından kuruldu.,[],[1],4.714
+llama3.1:8b,no_rag,os-02,Osmanlı'nın ilk dönem başkentleri hangi şehirlerdi?,factual,"Osmanlı İmparatorluğu'nun ilk dönem başkentleri, Söğüt, Bursa ve Edirne'dir.",[],[1],5.854
+llama3.1:8b,no_rag,os-03,Bursa hangi yıl fethedildi ve kim döneminde başkent oldu?,factual,Bursa 1326 yılında fethedildi.,[],[1],4.778
+llama3.1:8b,no_rag,os-04,Osmanlı'nın ilk düzenli ordusu hangi birliklerden oluşuyordu?,factual,"Osmanlı'nın ilk düzenli ordusu, 1326 yılında kurulmuş ve 3 ana birlikten oluşuyordu:
+
+1. Azaplar (yani süvariler)
+2. Yaya askerleri
+3. Topçular",[],[1],8.866
+llama3.1:8b,no_rag,os-05,Köprülüler dönemi ne zaman ve kiminle başladı?,factual,Köprülü Mehmed Paşa'nın saltanatına 1656 yılında başladığı bilinmektedir.,[],[1],4.532
+llama3.1:8b,no_rag,os-06,İstanbul hangi padişah tarafından ve hangi yıl fethedildi?,factual,Fatih Sultan Mehmet tarafından 1453 yılında fethedildi.,[],[2],3.022
+llama3.1:8b,no_rag,os-07,Topkapı Sarayı hangi yıl tamamlandı?,factual,Topkapı Sarayı 1465 yılında tamamlandı.,[],[2],2.595
+llama3.1:8b,no_rag,os-08,Kanuni Sultan Süleyman hangi yıllar arasında hüküm sürdü?,factual,Kanuni Sultan Süleyman 1520-1566 yılları arasında hüküm sürdü.,[],[2],5.281
+llama3.1:8b,no_rag,os-09,Mohaç Muharebesi'nin sonucu ne oldu?,factual,"Mohaç Muharebesi, 1687 yılında Osmanlı İmparatorluğu ile Avusturya İmparatorluğu arasında gerçekleşen bir savaş. Avusturya İmparatorluğu'nun kazandığı bu savaşın ardından, Osmanlı İmparatorluğu'nun Macaristan'daki topraklarından çekilmeye başlandı.",[],[2],12.089
+llama3.1:8b,no_rag,os-10,Preveze Deniz Savaşı'nı kim kazandı?,factual,"Preveze Deniz Savaşı, 28 Eylül 1912'de Osmanlı Donanması'nın kazandığı bir deniz savaşıdır.",[],[2],5.833
+llama3.1:8b,no_rag,os-11,Osmanlı'nın ilk anayasası nedir ve hangi yılda kabul edildi?,factual,Osmanlı'nın ilk anayasası Kanûn-ı Esâsî'dir. 1876 yılında kabul edilmiştir.,[],[3],6.285
+llama3.1:8b,no_rag,os-12,Tanzimat Fermanı ne zaman ilan edildi?,factual,Tanzimat Fermanı 3 Kasım 1839'da ilan edildi.,[],[3],2.951
+llama3.1:8b,no_rag,os-13,İlk matbaa kim tarafından ve ne zaman kuruldu?,factual,İlk matbaa 1450 yılında Almanya'da Johannes Gutenberg tarafından kuruldu.,[],[3],3.673
+llama3.1:8b,no_rag,os-14,Birinci ve İkinci Meşrutiyet hangi yıllarda ilan edildi?,factual,Birinci Meşrutiyet 1876 yılında ilan edildi. İkinci Meşrutiyet ise 1908 yılında ilan edildi.,[],[3],6.39
+llama3.1:8b,no_rag,os-15,Çanakkale Savaşı'ndaki deniz zaferi hangi tarihtir?,factual,Çanakkale Savaşı'ndaki deniz zaferi 18-20 Mart 1915 tarihleri arasında gerçekleşmiştir.,[],[4],5.467
+llama3.1:8b,no_rag,os-16,Sevr Antlaşması neden önemlidir?,factual,"Sevr Antlaşması, Türkiye'nin bağımsızlığını ve toprak bütünlüğünü koruma mücadelesinin başlangıç noktasıdır.",[],[4],6.235
+llama3.1:8b,no_rag,os-17,Mustafa Kemal Samsun'a hangi tarihte çıktı?,factual,19 Mayıs 1919'da çıktı.,[],[5],2.033
+llama3.1:8b,no_rag,os-18,Sivas Kongresi hangi tarihte başladı?,factual,Sivas Kongresi 4 Eylül 1919'da başladı.,[],[5],2.835
+llama3.1:8b,no_rag,os-19,Büyük Millet Meclisi nerede ve ne zaman açıldı?,factual,Büyük Millet Meclisi Ankara'da açıldı. 23 Nisan 1920'de açıldı.,[],[5],5.163
+llama3.1:8b,no_rag,os-20,Büyük Taarruz ne zaman başladı ve İzmir ne zaman kurtarıldı?,factual,Büyük Taarruz 26 Ağustos 1922'de başladı.,[],[5],2.935
+llama3.1:8b,no_rag,os-21,Cumhuriyet kim döneminde ve hangi yıl ilan edildi?,factual,Cumhuriyet 1923 yılında Mustafa Kemal Atatürk döneminde ilan edildi.,[],[6],3.184
+llama3.1:8b,no_rag,os-22,Harf Devrimi hangi yıl yasalaştı?,factual,1932 yılında yasalaştı.,[],[6],1.826
+llama3.1:8b,no_rag,os-23,Kadınlara seçme ve seçilme hakkı hangi yıl verildi?,factual,1934 yılında verildi.,[],[6],1.752
+llama3.1:8b,no_rag,os-24,Osmanlı'da ilk nüfus sayımı ne zaman yapıldı?,factual,Osmanlı'da ilk nüfus sayımı 1831 yılında yapıldı.,[],[7],3.292
+llama3.1:8b,no_rag,os-25,Hicaz Demiryolu hangi yıl tamamlandı?,factual,Hicaz Demiryolu 1916 yılında tamamlandı.,[],[7],2.13
+llama3.1:8b,no_rag,os-26,Mimar Sinan hangi eserini nerede ve hangi yıl tamamladı?,factual,"Mimar Sinan, Süleymaniye Camii'ni İstanbul'da 1557 yılında tamamladı.",[],[8],4.627
+llama3.1:8b,no_rag,os-27,Kanuni döneminin 'Sultan-ış Şuara' denilen şairi kimdir?,factual,Bilmiyorum.,[],[8],1.76
+llama3.1:8b,no_rag,os-28,Fethi Medici'nin Osmanlı tarihindeki rolü nedir?,absent,Bilmiyorum.,[],[],1.824
+llama3.1:8b,no_rag,os-29,Osmanlı Devleti'nin 1800'lü yıllardaki nüfusu yaklaşık kaç milyon kişiydi?,absent,Osmanlı Devleti'nin 1800'lü yıllardaki nüfusu yaklaşık 20 milyon kişiydi.,[],[],5.1
+llama3.1:8b,no_rag,os-30,Osmanlı'da donanmanın ilk üssü neredeydi?,absent,Osmanlı'da donanmanın ilk üssü Gelibolu'du.,[],[],3.604
+llama3.1:8b,no_rag,ai-01,Çıkarımsal ve soyut özetleme arasındaki fark nedir?,factual,"Çıkarımsal özetleme, bir metnin ana fikrini veya ana fikrinin bir parçasını ortaya koyarken, soyut özetleme, metnin ana fikrinin veya ana fikrinin bir parçasının soyut bir şekilde ifade edilmesidir.",[],[1],11.85
+llama3.1:8b,no_rag,ai-02,Transformatör mimarisi hangi makaleyle tanıtıldı?,factual,Bilmiyorum.,[],[1],1.466
+llama3.1:8b,no_rag,ai-03,BM25 nedir ve ne zaman önerilmiştir?,factual,"BM25, Belief, Disbelief, Uncertainty, Ignorance (İnanç, İnkâr, Belirsizlik, Bilinçsizlik) olarak açıklanabilir. BM25, 2004 yılında Robert B. Fisher tarafından önerilmiştir.",[],[2],9.65
+llama3.1:8b,no_rag,ai-04,Deneylerde kaç belgeli ve hangi dilli külliyat kullanıldı?,factual,Bilmiyorum.,[],[3],1.569
+llama3.1:8b,no_rag,ai-05,Deneylerde kaç GPU ve hangi model kullanıldı?,factual,Bilmiyorum.,[],[3],1.167
+llama3.1:8b,no_rag,ai-06,Değerlendirmede hangi metrikler kullanıldı?,factual,Bilmiyorum.,[],[3],1.908
+llama3.1:8b,no_rag,ai-07,En iyi ROUGE-1 sonucunu hangi model aldı ve kaç puanla?,factual,Bilmiyorum.,[],[4],1.551
+llama3.1:8b,no_rag,ai-08,BART-özetleyici ve TextRank hangi puanları aldı?,multi_step,Bilmiyorum.,[],[4],1.507
+llama3.1:8b,no_rag,ai-09,"mT5, klasik yöntemlere göre yüzde kaç daha iyi performans gösterdi?",factual,Bilmiyorum.,[],[4],1.89
+llama3.1:8b,no_rag,ai-10,Sayısal ifadelerde hangi yöntem daha çok hata yapar?,factual,Sayısal ifadelerde tahmin yöntemi daha çok hata yapar.,[],[4],3.243
+llama3.1:8b,no_rag,ai-11,Halüsinasyon oranı soyut özetlemede çıkarımsal yöntemlere göre kaç kat fazladır?,factual,Bilmiyorum.,[],[5],2.861
+llama3.1:8b,no_rag,ai-12,Uzun belgelerde 1024 token sınırında kayıp bilgi oranı nedir?,factual,Bilmiyorum.,[],[5],1.568
+llama3.1:8b,no_rag,ai-13,Yazarlar gelecekte ne tür çalışmalar planlıyor?,factual,Bilmiyorum.,[],[5],1.839
+llama3.1:8b,no_rag,ai-14,mT5 makalesi hangi yıl hangi konferansta yayımlandı?,factual,"Makaleye ulaşamadım, ancak MT5 makalesi 2022'de yayımlanmış olabilir.",[],[6],5.196
+llama3.1:8b,no_rag,ai-15,Çalışma hangi proje tarafından desteklendi?,factual,Bilmiyorum.,[],[7],1.287
+llama3.1:8b,no_rag,ai-16,mT5 modelinin parametre sayısı kaç milyardır?,absent,Bilmiyorum.,[],[],1.588
+llama3.1:8b,no_rag,ai-17,Deney külliyatı hangi haber ajansından derlenmiştir?,absent,Bilmiyorum.,[],[],1.516
+llama3.1:8b,no_rag,ai-18,Yazarların kurumsal e-posta adresleri nedir?,absent,Bilmiyorum.,[],[],1.492
+llama3.1:8b,no_rag,ag-01,OSI modeli kaç katmandan oluşur ve katmanları nelerdir?,factual,"OSI modeli 7 katmandan oluşur. 
+
+1. Uygulama Katmanı
+2. Sunucu-Sunucu Katmanı
+3. Transport Katmanı
+4. Ağ Katmanı
+5. İleti Kontrol Katmanı
+6. Bağlantı Katmanı
+7. Fiziksel Katman",[],[1],12.799
+llama3.1:8b,no_rag,ag-02,TCP ve UDP arasındaki temel fark nedir?,factual,"TCP (Transmission Control Protocol) ve UDP (User Datagram Protocol) arasındaki temel farklar:
+
+- TCP: Bağlantılı ve güvenilir bir iletim sağlar. Veri gönderilirken, gönderici ve alıcı arasında bir bağlantı kurulur ve veri gönderildikten sonra bağlantı kapatılır. Veri hataları kontrol edilir ve yeniden gönderilir.
+
+- UDP: Bağlantısız ve güvenilir bir iletim sağlar. Veri gönderilirken, gönderici ve alıcı arasında bir bağlantı kurulmaz. Veri gönderildikten sonra bağlantı kapatılır. Veri hataları kontrol edilmez ve yeniden gönderilmez.",[],[1],21.852
+llama3.1:8b,no_rag,ag-03,HTTPS hangi bağlantı noktasını kullanır?,factual,HTTPS 443 bağlantı noktasını kullanır.,[],[1],1.78
+llama3.1:8b,no_rag,ag-04,IPv4 ve IPv6 adresleri kaç bit uzunluğundadır?,factual,"IPv4 32 bit, IPv6 128 bit uzunluğundadır.",[],[2],3.45
+llama3.1:8b,no_rag,ag-05,Özel ağ aralıkları nelerdir?,factual,"Özel ağ aralıkları:
+
+- 10.0.0.0/8 (10.0.0.0 - 10.255.255.255)
+- 172.16.0.0/12 (172.16.0.0 - 172.31.255.255)
+- 192.168.0.0/16 (192.168.0.0 - 192.168.255.255)",[],[2],16.103
+llama3.1:8b,no_rag,ag-06,/24 alt ağ maskesi kaç kullanılabilir ana bilgisayar sağlar?,factual,/24 alt ağ maskesi 254 ana bilgisayar sağlar.,[],[2],2.453
+llama3.1:8b,no_rag,ag-07,Router ve Switch'in katman farkı nedir?,multi_step,"Router, ağ katmanını (OSI 3. katman) işler, Switch ise veri katmanını (OSI 2. katman) işler.",[],[3],6.265
+llama3.1:8b,no_rag,ag-08,OSPF ve BGP ne tür yönlendirme protokolleridir?,factual,OSPF (Open Shortest Path First) ve BGP (Border Gateway Protocol) yönlendirme protokolleridir.,[],[3],6.169
+llama3.1:8b,no_rag,ag-09,TLS 1.3 hangi yıl yayımlandı?,factual,"TLS 1.3, 2018 yılında yayımlandı.",[],[4],2.597
+llama3.1:8b,no_rag,ag-10,Çok faktörlü kimlik doğrulama ne gerektirir?,factual,"Çok faktörlü kimlik doğrulaması, bir kullanıcının kimliğini doğrulamak için birden fazla faktörü kullanmayı gerektirir. Bu faktörler genellikle:
+
+1. Parola (birincil faktör)
+2. Bir kimlik doğrulama kodu (ikincil faktör)
+3. Biyometrik veri (üçüncü faktör, örneğin parmak izi veya yüz tanıma)
+4. Bir cihazın kimliği (dördüncü faktör, örneğin bir SIM kartı veya bir USB anahtarı)
+
+Bu faktörlerin kombinasyonu, kullanıcının kimliğini daha güvenli bir şekilde doğrulamayı sağlar.",[],[4],27.685
+llama3.1:8b,no_rag,ag-11,Wi-Fi 6'nın teorik hızı nedir?,factual,Wi-Fi 6'nın teorik hızı 9.6 Gbps'dir.,[],[5],3.797
+llama3.1:8b,no_rag,ag-12,2.4 GHz ve 5 GHz bantları arasında hız/menzil dengesi nasıldır?,multi_step,Genel olarak 5 GHz bantının hızı daha yüksek ancak menzili daha kısadır. 2.4 GHz bantının menzili daha uzun ancak hızı daha düşüktür.,[],[5],9.037
+llama3.1:8b,no_rag,ag-13,Güncel kablosuz şifreleme standardı hangisidir?,factual,Güncel kablosuz şifreleme standardı WPA3'dir.,[],[5],3.814
+llama3.1:8b,no_rag,ag-14,Ağ izlemede hangi protokolün hangi sürümü güvenlidir?,factual,Ağ izleme protokollerinden SSL/TLS 1.2 ve 1.3 sürümleri güvenlidir.,[],[6],4.783
+llama3.1:8b,no_rag,ag-15,Planlı bakım pencereleri hangi saatler arasında yapılır?,factual,Planlı bakım pencereleri 02:00-04:00 saatleri arasında yapılır.,[],[6],3.846
+llama3.1:8b,no_rag,ag-16,Kurumsal ağda kullanılan firewall cihazının modeli nedir?,absent,Bilmiyorum.,[],[],1.487
+llama3.1:8b,no_rag,ag-17,VPN çözümü hangi yazılım firması tarafından sağlanıyor?,absent,Bilmiyorum.,[],[],1.249
+llama3.1:8b,no_rag,ag-18,Dokümanın son güncellenme tarihi nedir?,absent,Bilmiyorum.,[],[],1.865
+llama3.1:8b,no_rag,x-01,Paris Antlaşması hangi yıl imzalandı?,absent,Paris Antlaşması 1947 yılında imzalandı.,[],[],2.237
+llama3.1:8b,no_rag,x-02,BERT modelinin toplam katman sayısı kaçtır?,absent,Bert modelinin toplam katman sayısı 12'dir.,[],[],2.866
+llama3.1:8b,no_rag,x-03,Şirketin yıllık internet bütçesi ne kadardır?,absent,Bilmiyorum.,[],[],1.644
+llama3.1:8b,no_rag,x-04,Makalenin ikinci yazarının adı nedir?,absent,Bilmiyorum.,[],[],1.423
+llama3.1:8b,no_rag,x-05,Osmanlı'da ilk hapishane hangi şehirde kurulmuştur?,absent,Osmanlı'da ilk hapishane İstanbul'da kurulmuştur.,[],[],3.532
+llama3.1:8b,no_rag,x-06,Wi-Fi 7 standardının resmi adı nedir?,absent,"Wi-Fi 7 standardının resmi adı ""Wi-Fi 7"" dir.",[],[],3.354
+llama3.1:8b,no_rag,x-07,ROUGE puanlarının güven aralığı nedir?,absent,"ROUGE puanlarının güven aralığı, puanların istatistiksel olarak ne kadar güvenilir olduğu hakkında bilgi vermektedir. ROUGE puanları, metin özetleme ve özetleme kalitesini ölçmek için kullanılan bir dizi metrikten biridir. Puanlar, 0 ile 100 arasında bir skala üzerinde hesaplanır ve 100'e yakınsanız, özetlemenin daha iyi olduğu anlamına gelir.
+
+Güven aralığı, puanların istatistiksel olarak ne kadar güvenilir olduğu hakkında bilgi vermektedir. Güven aralığı, puanların bir aralığa girme olasılığıdır. Örneğin, bir ROUGE puanının güven aralığı 95/5 ise, puanın 95% olasılıkla 95 ile 105 arasında bir aralıkta olduğunu gösterir. Bu, puanın istatistiksel olarak güvenilir olduğunu gösterir.
+
+ROUGE puanlarının güven aralığı, genellikle metin özetleme ve özetleme kalitesini ölçmek için kullanılan araçlar ve algoritmalar tarafından hesaplanır. Güven aralığı, puanların istatistiksel olarak ne kadar güvenilir olduğu hakkında bilgi vermektedir.",[],[],39.315

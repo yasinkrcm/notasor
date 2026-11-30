@@ -1,5 +1,25 @@
 # PROGRESS — İlerleme Notları
 
+## Aşama 3 — Generation ✅
+- `generator.py`: Ollama `/api/chat` streaming, sistem promptu, `[Dosya: x | Sayfa: n]` bağlam başlıkları, yapısal kaynak dönüşü, anlaşılır hata mesajları (bağlantı yok / model 404).
+- `cli.py`: terminal soru-cevap + kaynak listesi.
+- Kabul: CLI'da "Osmanlı hangi yıl kuruldu?" → "1299" + Sayfa 1 (skor 0.728); "Paris Antlaşması hangi yıl imzalandı?" → "Dokümanda bu bilgi bulunamadı."
+
+## Aşama 4 — Arayüz ✅
+- `app.py`: çoklu PDF upload + progress, belge listesi/silme/filtre, top_k + model seçimi, `st.cache_resource` embedding, `st.write_stream` akan cevap, açılır Kaynaklar bölümü.
+- Smoke test: headless koşum HTTP 200, log hatasız; uçtan uca senaryo (yükle→sor→kaynak→sil) pipeline bileşenleri CLI + testlerle doğrulandı.
+
+## Aşama 5 — Değerlendirme ✅
+- Soru seti: 73 soru (54 olgusal, 3 çok adımlı, 16 dokümanda olmayan = %22).
+- 6 ayrı pgvector şeması (2 embedding modeli × 3 chunk boyutu); 9 konfig × 2 model retrieval deneyi.
+- LLM-as-judge çapraz model (qwen↔llama), 4 CSV tam puanlı.
+- **Sonuçlar** (`eval/results/REPORT.md`):
+  - bge-m3: Hit@k=1.000, MRR=0.980 (tüm konfiglerde) — MiniLM: MRR 0.73-0.83
+  - RAG avantajı: llama 1.93↔1.01, qwen 1.34↔0.58 (judge ort. 0-2)
+  - Halüsinasyon: llama %0, qwen %6; gecikme ~5 s/soru (CPU)
+- Not: soru seti hedeflenen 40-50 yerine 73 soru oldu; missing kalmadı.
+- Düzeltilen: analyze.py'da `f` değişkeninin formatter'ı gölgellemesi.
+
 ## Aşama 1 — Ingest ✅
 - `ingest.py`: SHA-256 dedupe, blok bazlı çıkarma, temizleme (NFC, tireleme, çoklu boşluk, sayfa no satırları, tekrarlayan başlık/altbilgi), chunking (500 char, %15 overlap, cümle sınırı, tek sayfa), boş sayfa tespiti, callback, delete_document/list_documents.
 - `embeddings.py`: model tek kez yüklenir (lru_cache); CUDA/MPS/CPU otomatik.

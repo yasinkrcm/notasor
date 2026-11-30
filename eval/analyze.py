@@ -117,8 +117,8 @@ def make_metrics_summary() -> None:
     if not rows:
         return
     write_text("metrics_summary.csv", None) if False else None
-    with open(RESULTS / "metrics_summary.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+    with open(RESULTS / "metrics_summary.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
     best = max(rows, key=lambda r: float(r["mrr"]))

@@ -16,3 +16,6 @@
 | D12 | psycopg (3) bağlantı havuzu | pgvector tip desteği psycopg 3'te resmi; basit pool yeterli (tek kullanıcı arayüz). |
 | D13 | Soru embedding'i ve chunk embedding aynı modelden | Farklı model embedding uzayları karşılaştırılamaz; config'den tek kaynak. |
 | D14 | Halüsinasyon cevap canonical metni: "Dokümanda bu bilgi bulunamadı." | Görev spesifikasyonu; eval'de bu metni birebir arama + judge kontrolü. |
+| D15 | Absent sorularda judge skoru deterministik: cevap canonical "bulunamadı" metnini içeriyorsa 2, aksi 0 | LLM-as-judge referans cevapsız sorularda güvenilmez; davranış testi deterministik olmalı. RAG'siz baseline'da "bilmiyorum" içermesi yeterli. |
+| D16 | Judge çapraz model: qwen cevapları llama ile, llama cevapları qwen ile puanlandı | Bias azaltma; yine de çapraz değerlendirme çifte standart riski taşır — `manual_review.csv` ile manuel doğrulama için 15 örnek üretildi. |
+| D17 | Eval soru seti 73 soru (hedef 40-50 idi) | 3 doküman × sayfa başına kapsayıcı sorular yazılınca doğal olarak büyüdü; absent oranı %22 (hedef ≥%15). Fazlası metrik güvenilirliğini artırır. |

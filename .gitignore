@@ -21,5 +21,8 @@ venv/
 # macOS
 .DS_Store
 
+# Command Code yerel ayarları
+.commandcode/
+
 # Eval çıktıları büyük dosyalar hariç tutulmaz ama geçici dosyalar
 eval/results/*.tmp

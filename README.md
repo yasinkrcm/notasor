@@ -74,7 +74,22 @@ Sonuçlar `eval/results/` altında: `REPORT.md`, ısı haritaları (Hit@k, MRR),
 
 Deney matrisi: chunk {300, 500, 800} × top_k {3, 5, 8}; 2 embedding modeli, 2 LLM;
 RAG'li vs RAG'siz. Metrikler: Hit@k, MRR, LLM-as-judge (0/1/2), kaynak doğruluğu,
-halüsinasyon oranı, gecikme.
+halüsinasyon oranı, gecikme. 73 soru (%22 dokümanda olmayan).
+
+**Özet sonuçlar** (sentetik set, tam detay `eval/results/REPORT.md`):
+
+| Deney | Sonuç |
+|---|---|
+| Retrieval — bge-m3 | Hit@k = 1.000, MRR = 0.980 (tüm konfigürasyonlarda) |
+| Retrieval — MiniLM | MRR 0.73–0.83 (bge-m3'ten belirgin düşük) |
+| RAG vs RAG'siz (llama3.1:8b) | Judge ort. **1.93** vs **1.01** (+0.92) |
+| RAG vs RAG'siz (qwen2.5:7b) | Judge ort. **1.34** vs **0.58** (+0.76) |
+| Halüsinasyon (absent sorular) | llama: %0, qwen: %6 uydurma cevap |
+| Gecikme | ~5 s/soru (CPU, 7-8B model) |
+
+En iyi konfigürasyon: **bge-m3 + chunk 500 + top_k 3–5 + llama3.1:8b**.
+Chunk boyutunun retrieval üzerinde etkisi sınırlı (dokümanlar kısa sayfalı);
+embedding modeli belirleyici etken.
 
 ## Testler
 
