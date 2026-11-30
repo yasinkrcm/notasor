@@ -8,6 +8,14 @@ import pytest
 from ingest import extract_pages, ingest_pdf, sha256_file
 
 
+@pytest.fixture(autouse=True)
+def _clean_db(test_settings):
+    """Ingest testleri temiz DB ile başlar (hash dedupe deterministik olsun)."""
+    with psycopg.connect(test_settings.dsn, autocommit=True) as conn, conn.cursor() as cur:
+        cur.execute("TRUNCATE chunks, documents RESTART IDENTITY CASCADE")
+    yield
+
+
 @pytest.fixture
 def ingest_settings(test_settings):
     return test_settings

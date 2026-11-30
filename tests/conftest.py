@@ -34,9 +34,9 @@ def test_settings() -> Settings:
     return s
 
 
-@pytest.fixture(autouse=True)
+@pytest.fixture
 def clean_tables(test_settings):
-    """Her testten önce tabloları temizler (bağımsız testler)."""
+    """Testten önce tabloları temizler (gerekli modüllerde açıkça kullanılır)."""
     with psycopg.connect(test_settings.dsn, autocommit=True) as conn:
         with conn.cursor() as cur:
             cur.execute("TRUNCATE chunks, documents RESTART IDENTITY CASCADE")

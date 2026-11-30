@@ -57,7 +57,14 @@ class TestRepeatedLines:
         assert "üniversite ders notları" in repeated
 
     def test_ignores_unique_lines(self):
-        pages = ["Sayfa %d icerigi." % i for i in range(5)]
+        # İçerik gerçekten farklıysa tekrar sayılmaz
+        pages = [
+            "Osmanli 1299'da kuruldu.",
+            "Bursa 1326'da fethedildi.",
+            "Istanbul 1453'te fethedildi.",
+            "Cumhuriyet 1923'te ilan edildi.",
+            "Harf devrimi 1928'de yasalasti.",
+        ]
         assert find_repeated_lines(pages, min_pages=3, threshold=0.8) == set()
 
     def test_ignores_small_documents(self):

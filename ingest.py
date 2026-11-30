@@ -156,20 +156,9 @@ def extract_pages(pdf_path: str | Path) -> tuple[list[str], list[int]]:
 
 
 def split_sentences(page_text: str) -> list[str]:
-    """Metni basit cümle/satır sınırlarına göre böler (Türkçe dostu, hafif)."""
-    parts: list[str] = []
-    buf = ""
-    for token in re.split(r"(?<=[.!?…])\s+|\n\n|\n", page_text):
-        token = token.strip()
-        if not token:
-            if buf:
-                parts.append(buf)
-                buf = ""
-            continue
-        buf = f"{buf} {token}".strip() if buf else token
-    if buf:
-        parts.append(buf)
-    return parts
+    """Metni cümle/paragraf sınırlarına göre böler (Türkçe dostu, hafif)."""
+    parts = re.split(r"(?<=[.!?…])\s+|\n\n|\n", page_text)
+    return [p.strip() for p in parts if p.strip()]
 
 
 def chunk_page_text(page_text: str, chunk_size: int, overlap_ratio: float) -> list[str]:
@@ -180,8 +169,8 @@ def chunk_page_text(page_text: str, chunk_size: int, overlap_ratio: float) -> li
           chunk'a itilir; tek cümle bile ``chunk_size``'ı aşarsa sabit
           boyutla zorla bölünür.
         - Ardışık chunk'lar yaklaşık ``overlap_ratio`` oranında örtüşür
-          (son cümle paylaşımı; zorla bölünmede karakter bazlı örtüşme).
-        - Çıktı her zaman sayfa içi, kaynaksız metin taşımaz.
+          (önceki chunk'ın sonuna sığan cümleler yeniden başlatılır;
+          zorla bölünmede karakter bazlı örtüşme).
     """
     text = page_text.strip()
     if not text:
@@ -192,43 +181,44 @@ def chunk_page_text(page_text: str, chunk_size: int, overlap_ratio: float) -> li
 
     chunks: list[str] = []
     current: list[str] = []
-    current_len = 0
+
+    def current_len(parts: list[str]) -> int:
+        return sum(len(x) for x in parts) + max(0, len(parts) - 1)
 
     def flush() -> None:
-        nonlocal current, current_len
+        nonlocal current
         if current:
             chunks.append(" ".join(current))
-            current, current_len = [], 0
+            current = []
 
     for sent in sentences:
         if len(sent) > chunk_size:
-            # Aşırı uzun cümle: kalan parçayı sığdır, sonunu bırak.
-            if current:
-                flush()
+            # Aşırı uzun cümle: mevcudu bitir, cümleyi karakter bazlı böl.
+            flush()
             start = 0
             while start < len(sent):
                 piece = sent[start:start + chunk_size].strip()
-                if not piece:
+                if piece:
+                    chunks.append(piece)
+                if start + chunk_size >= len(sent):
                     break
-                chunks.append(piece)
-                start += chunk_size - overlap_size if chunk_size > overlap_size else chunk_size
+                start += max(chunk_size - overlap_size, 1)
             continue
-        extra = len(sent) + (1 if current else 0)
-        if current and current_len + extra > chunk_size:
-            flush()
-            # Overlap: önceki chunk'ın sonuna sığan cümleleri yeniden ekle.
-            tail_len = 0
+
+        if current and current_len(current) + len(sent) + 1 > chunk_size:
+            # Yeni chunk: önceki chunk'ın kuyruğundan overlap tohumla.
             tail: list[str] = []
-            for prev in reversed(sentences[: sentences.index(sent)]):
-                t = len(prev) + (1 if tail else 0)
-                if tail and tail_len + t > overlap_size:
+            for prev in reversed(current):
+                if tail and current_len([*reversed(tail), prev]) > overlap_size:
                     break
                 tail.insert(0, prev)
-                tail_len += t
-            if tail:
-                current, current_len = list(tail), sum(len(x) for x in tail) + len(tail) - 1
+            flush()
+            # Overlap + yeni cümle hâlâ taşarsa kuyruğu daralt.
+            while tail and current_len([*tail, sent]) > chunk_size:
+                tail.pop(0)
+            current = tail
+
         current.append(sent)
-        current_len += len(sent) + (1 if len(current) > 1 else 0)
 
     flush()
     return chunks
