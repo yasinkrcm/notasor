@@ -54,3 +54,10 @@
 - **OCR**: metin çıkmayan sayfalarda Tesseract (tur+eng, 200 DPI); Docker imajında kurulu, `OCR_ENABLED` ile yönetilir.
 - **Doğrulama**: backend 38/38 test yeşil; `uvicorn` health/chat/sessions uçları canlı test edildi; SSE akışı frontend proxy üzerinden uçtan uca koştu; Next.js production build başarılı.
 - **Not**: frontend varsayılan portu 3000'de kullanıcının başka konteyneri vardı → 3100 ile test edildi.
+
+## Aşama 8 — Dağıtım modları ve doğrulama ✅
+- **Ollama host'a alındı** (D25, kullanıcı tercihi): konteyner kaldırıldı; backend `host.docker.internal:11434` üzerinden erişir; 9.6 GB model yeniden indirilmez.
+- **İki compose modu** (D26): `docker-compose.yml` = hibrit (db+frontend konteyner, backend+Ollama host — torch indirmesi yok, hızlı kalkar); `docker-compose.full.yml` = her şey konteyner (dağıtım için).
+- **CORS** env ile yapılandırılabilir güvenli varsayılana alındı (D27).
+- **Bulunan ve düzeltilen**: Next.js standalone rewrite destination'ı build-time'da gömülüyor → frontend Dockerfile'a `ARG API_URL` eklendi (varsayılan host backend'i).
+- **Doğrulama**: `docker compose up -d` (db healthy + frontend up), backend host venv'inde çalışıyor, `GET /api/health` frontend proxy üzerinden `{"db":true,"ollama":true}` döndü; uçtan uca SSE chat testi: doğru cevap + kaynak (sayfa 2, RRF skoru 0.0328 — hibrit arama aktif). Backend 38/38 test yeşil.

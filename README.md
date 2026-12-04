@@ -26,37 +26,47 @@ backend/   (FastAPI — RAG pipeline'ı)
 | DB | PostgreSQL 16 + pgvector (Docker) | — |
 | Reranker (opsiyonel) | `BAAI/bge-reranker-v2-m3` | kapatılabilir |
 
-## Kurulum (Docker — önerilen)
+## Kurulum
+
+### Önerilen: hibrit mod (db + frontend konteyner, backend + Ollama host)
 
 ```bash
 cp .env.example .env
-docker compose up -d --build
-# → frontend: http://localhost:3000
+
+# 1) Host'ta Ollama ve modeller (zaten varsa atla)
+brew install ollama && ollama serve &
+ollama pull qwen2.5:7b
+
+# 2) db + frontend konteynerleri
+docker compose up -d
+
+# 3) Backend'i host venv'iyle çalıştır (torch ~2.4 GB imaja indirilmez)
+python3.12 -m venv .venv && .venv/bin/pip install -r backend/requirements.txt
+cd backend && ../.venv/bin/uvicorn app.main:app --port 8000
+
+# → frontend: http://localhost:3100
 # → backend API: http://localhost:8000/docs
 ```
 
-İlk çalıştırmada Ollama konteynerine model indirmek gerekir:
+### Tam konteyner modu (her şey Docker'da)
 
 ```bash
-docker exec notasor-ollama ollama pull qwen2.5:7b   # ~4.7 GB
-# opsiyonel ikinci model:
-docker exec notasor-ollama ollama pull llama3.1:8b
+docker compose -f docker-compose.full.yml up -d --build
+docker exec notasor-backend pip install -r /srv/requirements.txt  # ilk build'e dahil
 ```
 
-Model/veri kalıcı named volume'larda tutulur (`notasor_ollama`, `notasor_pgdata`, `notasor_models`).
+Not: Backend imajı torch nedeniyle ~2.4 GB indirir; ağ yavaşsa hibrit mod tercih edilir.
 
 ## Yerel geliştirme (Docker'sız)
 
 ```bash
-docker compose up -d db ollama        # sadece db + ollama
-pip install -r backend/requirements.txt
-cd backend && uvicorn app.main:app --reload --port 8000
-
-cd frontend && npm install && npm run dev   # http://localhost:3000
+docker compose up -d db              # sadece db
+ollama serve &                        # host Ollama
+cd backend && ../.venv/bin/uvicorn app.main:app --reload --port 8000
+cd frontend && npm run dev -- -p 3100
 ```
 
-Not: Port 3000 başka bir uygulama tarafından kullanılıyorsa `npm run dev -- -p 3100` ile değiştirin.
-Yerelde Ollama kullanıyorsanız `ollama serve` çalışıyor olmalı.
+Not: Varsayılan frontend portu 3100 (3000 sık çakışır); `.env`'de `FRONTEND_PORT` ile değiştirilir.
 
 ## Kullanım
 
@@ -98,7 +108,10 @@ DB testleri ayrı `notasor_test` veritabanı kullanır (otomatik oluşturulur).
   kalite görüntü kalitesine bağlıdır.
 - HNSW yaklaşık arama; çok küçük veride tam taramayla küçük farklar olabilir.
 - Reranker kapalı gelir (~2.2 GB model indirmesi); `RERANK_ENABLED=1` ile açılır.
-- CORS şu an `*` — kamuya açık dağıtımda daraltılmalı.
+- CORS varsayılanı `http://localhost:3000,http://localhost:3100` — kamuya açık dağıtımda
+  `CORS_ORIGINS` env ile daraltılmalı.
+- Ollama host'ta çalışır (kullanıcı tercihi, D25); konteynerli Ollama istenirse
+  `docker-compose.full.yml`'ye servis eklenebilir.
 
 ## Sonraki Adımlar
 

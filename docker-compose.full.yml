@@ -1,0 +1,61 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: notasor-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-notasor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-notasor}
+      POSTGRES_DB: ${POSTGRES_DB:-notasor}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - notasor_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-notasor} -d ${POSTGRES_DB:-notasor}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: notasor-backend
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: ${POSTGRES_USER:-notasor}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-notasor}
+      POSTGRES_DB: ${POSTGRES_DB:-notasor}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-1024}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b}
+      TOP_K: ${TOP_K:-5}
+      CHUNK_SIZE: ${CHUNK_SIZE:-500}
+      CHUNK_OVERLAP: ${CHUNK_OVERLAP:-0.15}
+      HYBRID_SEARCH: ${HYBRID_SEARCH:-1}
+      RERANK_ENABLED: ${RERANK_ENABLED:-0}
+      RERANKER_MODEL: ${RERANKER_MODEL:-BAAI/bge-reranker-v2-m3}
+      OCR_ENABLED: ${OCR_ENABLED:-1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - notasor_models:/root/.cache
+
+  frontend:
+    build: ./frontend
+    container_name: notasor-frontend
+    environment:
+      API_URL: http://backend:8000  # backend konteynerde: servis adı
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+
+volumes:
+  notasor_pgdata:
+  notasor_models:

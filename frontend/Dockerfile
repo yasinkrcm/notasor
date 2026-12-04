@@ -3,7 +3,10 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install --no-audit --no-fund
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
+# Rewrite destination build-time'da gömülür: backend'in adresini build arg ile ver.
+# Varsayılan: geliştirme modunda host'taki backend.
+ARG API_URL=http://host.docker.internal:8000
+ENV API_URL=${API_URL} NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
 FROM node:20-alpine AS runner

@@ -1,7 +1,6 @@
 FROM python:3.12-slim
 
-ENV PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
+ENV PYTHONUNBUFFERED=1
 
 # OCR desteği (taranmış PDF sayfaları için) — Türkçe + İngilizce veri
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -10,8 +9,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /srv
 
+# Ağır paketler önce (retry + yüksek timeout): katman cache'lenir.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --timeout 300 --retries 20 \
+    torch sentence-transformers
+
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --timeout 300 --retries 20 -r requirements.txt
 
 COPY . .
 

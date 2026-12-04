@@ -26,3 +26,6 @@
 | D22 | Reranking opsiyonel (RERANK_ENABLED, aday havuzu top_k×4) | bge-reranker-v2-m3 ~2.2 GB; model yoksa akış sessizce vektör sırasına düşer. |
 | D23 | OCR: boş sayfalarda Tesseract (tur+eng, 200 DPI), OCR_ENABLED ile kapatılabilir | Docker imajında kurulu; yerelde tesseract yoksa sayfa uyarıyla atlanır. |
 | D24 | Frontend port 3000 meşgulse 3100 kullanılır | Kullanıcının diğer Next.js projeleriyle çakışmaması için. |
+| D25 | Ollama Docker'dan çıkarıldı, host'ta çalışır (`ollama serve`) | Kullanıcı tercihi ("ollama localde olsun dockerda inmesin"); 9.6 GB model indirmesi tekrarlanmaz, GPU/MPS host'ta doğrudan kullanılır. Backend konteynerden `host.docker.internal:11434` ile erişir. |
+| D26 | İki compose modu: docker-compose.yml (hibrit: db+frontend konteyner, backend+Ollama host) ve docker-compose.full.yml (her şey konteyner) | Backend imajı torch (~2.4 GB) indirdiği için ağ yavaşken hibrit mod dakikalar içinde ayağa kalkar; tam konteyner modu dağıtım/tekrarlanabilirlik için korunur. |
+| D27 | CORS varsayılanı localhost:3000/3100, CORS_ORIGINS env ile genişletilir/daraltılır | Güvenli öntanımlı; production'da tek origin beklenir. |

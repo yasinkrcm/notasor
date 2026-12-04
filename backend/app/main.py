@@ -17,6 +17,7 @@ Uçlar:
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -44,10 +45,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="NotaSor API", version="1.0.0", lifespan=lifespan)
+# Kamuya açık dağıtımda CORS_ORIGINS env ile daraltın (örn: "https://notasor.example.com").
+_allowed = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:3100").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Docker içi + yerel geliştirme; gerekiyorsa daraltılır
-    allow_methods=["*"],
+    allow_origins=_allowed or ["*"],
+    allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["*"],
 )
 
