@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" role="img" aria-label="NotaSor sistem mimarisi">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a93a8"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="620" fill="#0b0e14"/>
+  <text x="40" y="52" font-family="Inter,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="24" font-weight="700" fill="#e8eaf2">NotaSor — Sistem Mimarisi</text>
+  <text x="40" y="76" font-family="Inter,-apple-system,'Segoe UI',Roboto,sans-serif" font-size="13" fill="#6d7488">PDF ingest → hibrit arama → Ollama LLM → kaynaklı akış cevabı (hepsi yerelde)</text>
+
+  <!-- Katman 1: Kullanıcı / Frontend -->
+  <g>
+    <rect x="40" y="110" width="330" height="180" rx="14" fill="#11151f" stroke="#232a3a"/>
+    <text x="60" y="140" font-family="Inter,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#e8eaf2">Next.js 14 — Sohbet Arayüzü</text>
+    <text x="60" y="166" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">• Markdown'lı akış cevabı (SSE)</text>
+    <text x="60" y="188" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">• Kaynak kartları (dosya, sayfa, skor)</text>
+    <text x="60" y="210" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">• Sohbet arama / yeniden adlandırma</text>
+    <text x="60" y="232" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">• PDF sürükle-bırak yükleme, dışa aktarma</text>
+    <text x="60" y="258" font-family="Inter,-apple-system,sans-serif" font-size="12" fill="#6d7488">:3100 · /api/* proxy aynı origin</text>
+  </g>
+
+  <!-- Katman 2: FastAPI -->
+  <g>
+    <rect x="430" y="110" width="330" height="180" rx="14" fill="#11151f" stroke="#2dd4bf" stroke-opacity="0.45"/>
+    <text x="450" y="140" font-family="Inter,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#e8eaf2">FastAPI — RAG Pipeline</text>
+    <text x="450" y="166" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">• ingest: PyMuPDF (+OCR) → temizleme</text>
+    <text x="450" y="188" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">• chunking: 500 kar, %15 örtüşme</text>
+    <text x="450" y="210" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">• retriever: hibrit arama + RRF füzyonu</text>
+    <text x="450" y="232" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">• chat: takip sorusu yeniden yazımı</text>
+    <text x="450" y="258" font-family="Inter,-apple-system,sans-serif" font-size="12" fill="#6d7488">:8000 · SSE /api/chat · :8000/docs</text>
+  </g>
+
+  <!-- Katman 3a: pgvector -->
+  <g>
+    <rect x="820" y="110" width="320" height="82" rx="14" fill="#11151f" stroke="#232a3a"/>
+    <text x="840" y="140" font-family="Inter,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#e8eaf2">PostgreSQL 16 + pgvector</text>
+    <text x="840" y="164" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">vektör + tam metin (tsvector) · HNSW</text>
+    <text x="840" y="184" font-family="Inter,-apple-system,sans-serif" font-size="12" fill="#6d7488">Docker · chunks / documents / chat_*</text>
+  </g>
+
+  <!-- Katman 3b: Ollama -->
+  <g>
+    <rect x="820" y="208" width="320" height="82" rx="14" fill="#11151f" stroke="#232a3a"/>
+    <text x="840" y="238" font-family="Inter,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#e8eaf2">Ollama — LLM</text>
+    <text x="840" y="262" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">qwen2.5:7b (alternatif: llama3.1:8b)</text>
+    <text x="840" y="282" font-family="Inter,-apple-system,sans-serif" font-size="12" fill="#6d7488">host'ta · streaming · temperature 0.1</text>
+  </g>
+
+  <!-- BGE-M3 modülü -->
+  <g>
+    <rect x="430" y="330" width="330" height="86" rx="14" fill="#11151f" stroke="#232a3a"/>
+    <text x="450" y="360" font-family="Inter,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#e8eaf2">sentence-transformers</text>
+    <text x="450" y="384" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">BAAI/bge-m3 (1024-dim) · Türkçe</text>
+    <text x="450" y="404" font-family="Inter,-apple-system,sans-serif" font-size="12" fill="#6d7488">opsiyonel reranker: bge-reranker-v2-m3</text>
+  </g>
+
+  <!-- Değerlendirme + testler -->
+  <g>
+    <rect x="40" y="330" width="330" height="86" rx="14" fill="#11151f" stroke="#232a3a"/>
+    <text x="60" y="360" font-family="Inter,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#e8eaf2">Değerlendirme &amp; Test</text>
+    <text x="60" y="384" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">73 soru × embedding/chunk/top-k grid</text>
+    <text x="60" y="404" font-family="Inter,-apple-system,sans-serif" font-size="12" fill="#6d7488">MRR 0.980 · judge · pytest (41 test)</text>
+  </g>
+
+  <!-- Akış okları -->
+  <g stroke="#2dd4bf" stroke-width="2" fill="none">
+    <line x1="370" y1="200" x2="426" y2="200" marker-end="url(#arr)"/>
+    <line x1="760" y1="160" x2="816" y2="155" marker-end="url(#arr)"/>
+    <line x1="760" y1="240" x2="816" y2="245" marker-end="url(#arr)"/>
+    <line x1="595" y1="290" x2="595" y2="326" marker-end="url(#arr)"/>
+  </g>
+  <g stroke="#8a93a8" stroke-width="1.6" stroke-dasharray="5 5" fill="none">
+    <line x1="985" y1="192" x2="985" y2="204" marker-end="url(#arrm)"/>
+  </g>
+
+  <!-- akış etiketleri -->
+  <g font-family="Inter,-apple-system,sans-serif" font-size="12" fill="#6d7488">
+    <text x="372" y="190">fetch + SSE</text>
+    <text x="764" y="148">pgvector</text>
+    <text x="764" y="270">Ollama API</text>
+    <text x="604" y="312">embed / search</text>
+    <text x="995" y="203" fill="#8a93a8">ham + vektör skor</text>
+  </g>
+
+  <!-- Hibrit arama kutusu -->
+  <g>
+    <rect x="820" y="330" width="320" height="86" rx="14" fill="#11151f" stroke="#232a3a"/>
+    <text x="840" y="360" font-family="Inter,-apple-system,sans-serif" font-size="16" font-weight="700" fill="#e8eaf2">Hibrit Arama (RRF)</text>
+    <text x="840" y="384" font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">cosine vektör ∪ PostgreSQL FTS (tr)</text>
+    <text x="840" y="404" font-family="Inter,-apple-system,sans-serif" font-size="12" fill="#6d7488">min_relevance eşiği → bağlamsız cevap</text>
+  </g>
+  <g stroke="#2dd4bf" stroke-width="2" fill="none">
+    <line x1="760" y1="373" x2="816" y2="373" marker-end="url(#arr)"/>
+  </g>
+  <text x="768" y="362" font-family="Inter,-apple-system,sans-serif" font-size="12" fill="#6d7488">sorgu</text>
+
+  <!-- Alt şerit: çalıştırma modları -->
+  <g>
+    <rect x="40" y="460" width="1100" height="120" rx="14" fill="#11151f" stroke="#232a3a"/>
+    <text x="60" y="490" font-family="Inter,-apple-system,sans-serif" font-size="15" font-weight="700" fill="#e8eaf2">Çalıştırma Modları</text>
+    <g font-family="Inter,-apple-system,sans-serif" font-size="13" fill="#99a0b4">
+      <text x="60" y="518">• <tspan font-weight="600" fill="#2dd4bf">./start.sh</tspan> (önerilen): Ollama servisi + db &amp; frontend konteynerleri + host backend'i tek komutla açar</text>
+      <text x="60" y="542">• <tspan font-weight="600" fill="#2dd4bf">Hibrit</tspan>: docker compose up -d + host venv backend (torch imaja inmez)</text>
+      <text x="60" y="566">• <tspan font-weight="600" fill="#2dd4bf">Tam konteyner</tspan>: docker compose -f docker-compose.full.yml up -d --build</text>
+    </g>
+  </g>
+</svg>
