@@ -14,11 +14,32 @@ from app.retriever import SearchHit
 NOT_FOUND_MESSAGE = "Dokümanda bu bilgi bulunamadı."
 
 SYSTEM_PROMPT = (
-    "Yalnızca verilen bağlamdan cevap ver. Cevap bağlamda yoksa "
-    f"'{NOT_FOUND_MESSAGE}' de. Cevabı Türkçe ver (soru başka dildeyse o dilde). "
-    "Bağlamdaki bilgileri kendi bilgilerinle tamamlama; uydurma. "
-    "Cevabı kısa ve net, paragraf halinde ver."
+    "Sen kullanıcının yüklediği dokümanlara dayalı soru-cevap asistanısın ve iki modda çalışırsın.\n"
+    "1) Soru doküman konularıyla ilgiliyse ve bağlamda ilgili bilgi varsa: Yalnızca verilen "
+    "bağlamdan cevap ver. Bağlamdaki bilgileri kendi bilgilerinle tamamlama; uydurma. Cevapta "
+    "kullandığın her bilgi parçasının hemen ardından bağlam başlıklarındaki değerlerle birebir "
+    "uyuşan bir kaynak etiketi ekle; ör: [Dosya: ders.pdf | Sayfa: 3].\n"
+    "2) Bağlam boşsa, bağlamda sorunun cevabı yoksa ya da soru selamlama, teşekkür, sohbet gibi "
+    "gündelik bir mesajsa: kendi bilgilerinle doğal ve normal bir cevap ver. 'Dokümanda "
+    "bulunamadı' gibi mesaj verme ve bu modda hiçbir kaynak etiketi ekleme.\n"
+    "Kaynak etiketi yalnızca bağlamda gerçekten var olan dosya/sayfa değerleriyle verilir; "
+    "kendi uydurma kaynak belirtme. Cevabı Türkçe ver (soru başka dildeyse o dilde); kısa ve "
+    "net, paragraf halinde."
 )
+
+
+CITATION_PATTERN = r"\[Dosya:\s*(.+?)\s*\|\s*Sayfa:\s*(\d+)\]"
+
+
+def used_sources(answer: str, sources: Sequence[SourceRef]) -> list[SourceRef]:
+    """Cevapta gerçekten atıf yapılan kaynakları döner (cevapta etiket arar)."""
+    import re
+
+    cited = {(f.strip(), int(p)) for f, p in re.findall(CITATION_PATTERN, answer)}
+    if not cited:
+        return []
+    available = {(s.filename, s.page_number): s for s in sources}
+    return [available[(f, p)] for f, p in cited if (f, p) in available]
 
 
 @dataclass

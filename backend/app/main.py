@@ -10,7 +10,9 @@ Uçlar:
     POST /api/chat             — SSE streaming RAG cevabı + geçmişe kayıt
     GET  /api/sessions         — sohbet oturumları
     GET  /api/sessions/{id}    — oturum mesajları
+    PATCH /api/sessions/{id}   — oturum başlığını güncelle
     DELETE /api/sessions/{id}  — oturum silme
+    GET  /api/search?q=        — mesaj içeriğinde arama
     GET  /api/health           — DB + Ollama durumu
 """
 
@@ -22,7 +24,7 @@ import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
@@ -30,7 +32,7 @@ from pydantic import BaseModel, Field
 from app import chat
 from app.config import get_settings
 from app.db import init_schema
-from app.generator import NOT_FOUND_MESSAGE, OllamaError, build_user_prompt, chat_stream, rewrite_question, SYSTEM_PROMPT
+from app.generator import NOT_FOUND_MESSAGE, OllamaError, SourceRef, build_user_prompt, chat_stream, rewrite_question, SYSTEM_PROMPT, used_sources
 from app.ingest import delete_document, ingest_pdf, list_documents
 from app.retriever import search
 
@@ -50,7 +52,7 @@ _allowed = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000,
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_allowed or ["*"],
-    allow_methods=["GET", "POST", "DELETE"],
+    allow_methods=["GET", "POST", "DELETE", "PATCH"],
     allow_headers=["*"],
 )
 
@@ -124,6 +126,13 @@ async def chat_endpoint(req: ChatRequest):
     top_k = req.top_k or settings.top_k
     hits = search(search_query, top_k=top_k, document_ids=doc_ids, settings=settings)
 
+    # Alaka eşiği: ham cosine eşiğin altındaysa (örn. gündelik mesajlar) bağlam
+    # verilmez, model normal sohbet cevabı üretir; kaynak listesi boş kalır.
+    relevant_hits = [
+        h for h in hits
+        if h.vector_score is None or h.vector_score >= settings.min_relevance
+    ]
+
     def stream():
         # Oturum garantile
         session_id = req.session_id
@@ -133,17 +142,10 @@ async def chat_endpoint(req: ChatRequest):
         chat.add_message(session_id, "user", req.question, settings=settings)
 
         yield _sse("session", {"session_id": session_id, "rewritten_question": search_query})
-        yield _sse("sources", {
-            "sources": [
-                {"filename": h.filename, "page": h.page_number,
-                 "score": round(h.score, 4), "content": h.content}
-                for h in hits
-            ]
-        })
 
         messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": build_user_prompt(search_query, hits)},
+            {"role": "user", "content": build_user_prompt(search_query, relevant_hits)},
         ]
         answer_parts: list[str] = []
         try:
@@ -155,11 +157,15 @@ async def chat_endpoint(req: ChatRequest):
             return
 
         answer = "".join(answer_parts).strip() or NOT_FOUND_MESSAGE
+        # Kaynaklar yalnızca cevapta gerçekten atıf yapılanlardan oluşur; gündelik
+        # cevaplarda atıf yoktur, kaynak listesi boş kalır.
+        used = used_sources(answer, [SourceRef(h.filename, h.page_number, h.content, h.score) for h in relevant_hits])
         source_list = [
-            {"filename": h.filename, "page": h.page_number,
-             "score": round(h.score, 4), "content": h.content}
-            for h in hits
+            {"filename": s.filename, "page": s.page_number,
+             "score": round(s.score, 4), "content": s.content}
+            for s in used
         ]
+        yield _sse("sources", {"sources": source_list})
         chat.add_message(session_id, "assistant", answer, sources=source_list, settings=settings)
         yield _sse("done", {"answer": answer, "sources": source_list})
 
@@ -193,6 +199,45 @@ def get_session_messages(session_id: str):
 def remove_session(session_id: str):
     chat.delete_session(session_id, settings)
     return {"deleted": session_id}
+
+
+class RenameRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=80)
+
+
+@app.patch("/api/sessions/{session_id}")
+def update_session(session_id: str, req: RenameRequest):
+    if not _session_exists(session_id):
+        raise HTTPException(404, "Oturum bulunamadı")
+    return chat.rename_session(session_id, req.title, settings)
+
+
+@app.get("/api/search")
+def search_chat(query: str = Query(alias="q", min_length=1)):
+    """Mesaj içeriğinde arar; oturum, rol ve içerik parçası döndürür."""
+    from app.db import get_connection
+
+    term = f"%{query}%"
+    with get_connection(settings) as conn, conn.cursor() as cur:
+        cur.execute(
+            """
+            SELECT m.session_id::text, s.title, m.role, m.content, m.created_at
+            FROM chat_messages m
+            JOIN chat_sessions s ON s.id = m.session_id
+            WHERE m.content ILIKE %s
+            ORDER BY m.created_at DESC
+            LIMIT 20
+            """,
+            (term,),
+        )
+        rows = cur.fetchall()
+    return {
+        "results": [
+            {"session_id": r[0], "session_title": r[1], "role": r[2],
+             "content": r[3], "created_at": r[4].isoformat()}
+            for r in rows
+        ]
+    }
 
 
 @app.get("/api/health")

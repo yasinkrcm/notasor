@@ -114,6 +114,19 @@ def add_message(
     conn.commit()
 
 
+def rename_session(session_id: str, title: str, settings: Settings | None = None) -> dict:
+    """Oturum başlığını günceller."""
+    s = settings or get_settings()
+    with get_connection(s) as conn, conn.cursor() as cur:
+        cur.execute(
+            "UPDATE chat_sessions SET title = %s WHERE id = %s RETURNING title",
+            (title.strip()[:80] or "Sohbet", session_id),
+        )
+        row = cur.fetchone()
+    conn.commit()
+    return {"id": session_id, "title": row[0]}
+
+
 def delete_session(session_id: str, settings: Settings | None = None) -> None:
     """Oturumu ve mesajlarını (CASCADE) siler."""
     s = settings or get_settings()

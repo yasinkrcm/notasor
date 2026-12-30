@@ -14,6 +14,7 @@ export interface Message {
   role: "user" | "assistant";
   content: string;
   sources?: SourceRef[];
+  created_at?: string;
 }
 
 export interface Session {
@@ -40,12 +41,14 @@ export interface ChatOptions {
   onSources: (sources: SourceRef[]) => void;
   onToken: (text: string) => void;
   onError: (message: string) => void;
+  signal?: AbortSignal;
 }
 
 export async function sendChat(opts: ChatOptions): Promise<void> {
   const resp = await fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
+    signal: opts.signal,
     body: JSON.stringify({
       session_id: opts.sessionId,
       question: opts.question,
@@ -95,6 +98,29 @@ export async function fetchMessages(sessionId: string): Promise<Message[]> {
 
 export async function deleteSession(sessionId: string): Promise<void> {
   await fetch(`/api/sessions/${sessionId}`, { method: "DELETE" });
+}
+
+export async function renameSession(sessionId: string, title: string): Promise<void> {
+  await fetch(`/api/sessions/${sessionId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title }),
+  });
+}
+
+export interface SearchResult {
+  session_id: string;
+  session_title: string;
+  role: string;
+  content: string;
+  created_at: string;
+}
+
+export async function searchChat(query: string): Promise<SearchResult[]> {
+  const r = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+  if (!r.ok) return [];
+  const d = await r.json();
+  return d.results;
 }
 
 export async function fetchDocuments(): Promise<DocumentInfo[]> {

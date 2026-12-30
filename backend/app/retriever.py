@@ -26,6 +26,7 @@ class SearchHit:
     chunk_index: int
     content: str
     score: float  # cosine benzerliği veya füzyon skoru
+    vector_score: float | None = None  # ham cosine; hybrid/rerank sonrası alaka eşiği için korunur
 
     @property
     def key(self) -> tuple[int, int, int]:
@@ -70,6 +71,7 @@ def _vector_search(
         SearchHit(
             document_id=r[0], filename=r[1], page_number=r[2],
             chunk_index=r[3], content=r[4], score=float(r[5]),
+            vector_score=float(r[5]),
         )
         for r in rows
     ]
@@ -142,6 +144,7 @@ def _rrf_fuse(rankings: list[list[SearchHit]], rrf_k: int, top_k: int) -> list[S
                 document_id=hit.document_id, filename=hit.filename,
                 page_number=hit.page_number, chunk_index=hit.chunk_index,
                 content=hit.content, score=fused_score,
+                vector_score=hit.vector_score,
             )
         )
     return results

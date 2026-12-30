@@ -67,6 +67,9 @@ class Settings:
     rrf_k: int = 60
     rerank_enabled: bool = False
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
+    # Cosine alaka eşiği: en iyi sonucun ham cosine skoru bunun altındaysa bağlam
+    # verilmeyip normal sohbet cevabı üretilir (gündelik mesajlar RAG'e sokulmaz).
+    min_relevance: float = 0.35
 
     # OCR (taranmış sayfalar)
     ocr_enabled: bool = True
@@ -97,6 +100,7 @@ class Settings:
             rrf_k=_int_env("RRF_K", 60),
             rerank_enabled=os.getenv("RERANK_ENABLED", "0") in ("1", "true", "True"),
             reranker_model=os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3"),
+            min_relevance=_float_env("MIN_RELEVANCE", 0.35),
             ocr_enabled=os.getenv("OCR_ENABLED", "1") not in ("0", "false", "False"),
             seed=_int_env("SEED", 42),
         )

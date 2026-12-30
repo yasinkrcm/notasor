@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from unittest.mock import patch
 
-from app.generator import NOT_FOUND_MESSAGE, SYSTEM_PROMPT, GenerationResult, build_context, build_user_prompt, generate
+from app.generator import NOT_FOUND_MESSAGE, SYSTEM_PROMPT, GenerationResult, build_context, build_user_prompt, generate, used_sources
 from app.retriever import SearchHit
 
 
@@ -19,9 +19,11 @@ def make_hits() -> list[SearchHit]:
 
 class TestPrompt:
     def test_system_prompt_rules(self):
-        assert "yalnızca" in SYSTEM_PROMPT.lower() or "sadece" in SYSTEM_PROMPT.lower() or "Yalnızca" in SYSTEM_PROMPT
-        assert NOT_FOUND_MESSAGE in SYSTEM_PROMPT
+        assert "yalnızca" in SYSTEM_PROMPT.lower()
         assert "Türkçe" in SYSTEM_PROMPT
+        # Gündelik mesajlar için normal sohbet modu talimatı
+        assert "gündelik" in SYSTEM_PROMPT
+        assert "bulunamadı" in SYSTEM_PROMPT  # bu modda bulunamadı mesajı verme talimatı
 
     def test_context_has_file_page_headers(self):
         ctx = build_context(make_hits())
@@ -57,3 +59,22 @@ class TestGenerate:
         assert src.filename == "ders.pdf"
         assert src.score == 0.91
         assert "1299" in src.content
+
+
+class TestUsedSources:
+    def test_cited_sources_extracted(self):
+        hits = [type("S", (), {"filename": f, "page_number": p, "content": "c", "score": 0.9})()
+                for f, p in [("ders.pdf", 3), ("ders.pdf", 4)]]
+        answer = "Osmanli 1299'da kuruldu. [Dosya: ders.pdf | Sayfa: 3]"
+        used = used_sources(answer, hits)
+        assert len(used) == 1
+        assert used[0].page_number == 3
+
+    def test_no_citation_returns_empty(self):
+        hits = [type("S", (), {"filename": "ders.pdf", "page_number": 3, "content": "c", "score": 0.9})()]
+        assert used_sources("Selam! Nasıl yardımcı olabilirim?", hits) == []
+
+    def test_hallucinated_citation_filtered(self):
+        hits = [type("S", (), {"filename": "ders.pdf", "page_number": 3, "content": "c", "score": 0.9})()]
+        answer = "x [Dosya: baska.pdf | Sayfa: 9]"
+        assert used_sources(answer, hits) == []

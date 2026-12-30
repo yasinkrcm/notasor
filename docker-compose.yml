@@ -17,10 +17,9 @@ services:
       retries: 10
 
   backend:
-    # Yerel geliştirme modu: backend host'taki .venv ile çalışır (torch ~2.4 GB
-    # imaja indirilmez). Sadece db konteyner ayağa kalkar; backend'i şöyle başlat:
+    # Yerel geliştirme modu: backend host'taki .venv ile çalışır (torch zaten
+    # kurulu, docker'a tekrar indirilmez). Şöyle başlatılır:
     #   cd backend && ../.venv/bin/uvicorn app.main:app --port 8000
-    # Tam konteyner modu için: docker compose -f docker-compose.full.yml up -d --build
     image: pgvector/pgvector:pg16
     container_name: notasor-db-helper
     entrypoint: ["true"]
@@ -30,11 +29,9 @@ services:
     build: ./frontend
     container_name: notasor-frontend
     environment:
-      # Backend geliştirme modunda host'ta çalışır; tam konteyner modunda
+      # Backend host'ta çalışır; full konteyner modunda
       # docker-compose.full.yml bunu http://backend:8000 yapar.
       API_URL: ${API_URL:-http://host.docker.internal:8000}
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     ports:
       - "${FRONTEND_PORT:-3100}:3000"
     depends_on:
